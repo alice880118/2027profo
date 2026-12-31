@@ -281,7 +281,7 @@
 
 /* alerts: asymmetric six */
 .r.apax{display:grid;grid-template-columns:repeat(12,minmax(0,1fr))}
-.apax>.ax{display:grid;overflow:hidden;min-height:730px;isolation:isolate}.apax>.ax:nth-child(odd){border-left:0!important}.apax>.ax:nth-child(n+3){border-top:1px dashed var(--ln)}
+.apax>.ax{display:grid;overflow:hidden;min-height:680px;isolation:isolate}.apax>.ax:nth-child(odd){border-left:0!important}.apax>.ax:nth-child(n+3){border-top:1px dashed var(--ln)}
 .apax>.a1,.apax>.a4,.apax>.a5{grid-column:span 7;grid-template-columns:minmax(0,37fr) minmax(0,63fr)}.apax>.a2,.apax>.a3,.apax>.a6{grid-column:span 5;grid-template-rows:auto minmax(0,1fr)}
 .apax .tx{position:relative;z-index:2;padding:40px;display:flex;flex-direction:column;align-items:flex-start;grid-area:1/1}.apax .vz{position:relative;grid-area:1/2}
 .apax .a4{grid-template-columns:minmax(0,60fr) minmax(0,40fr)}.apax .a4 .tx{grid-area:1/2;padding-left:12px}.apax .a4 .vz{grid-area:1/1}
@@ -316,6 +316,10 @@
 @media(max-width:759px){.apax>.ax.ax,.apax>.ax.ax:nth-child(even){grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto;min-height:0}.apax .ax.ax .tx,.apax .ax.ax:nth-child(even) .tx{grid-area:1/1;padding:26px 18px 0}.apax .ax.ax .vz,.apax .ax.ax:nth-child(even) .vz{grid-area:2/1;height:var(--vh)}.apax .ax .hit{margin-top:18px}
 .apax .a1{--vh:400px}.apax .a2{--vh:330px}.apax .a3{--vh:350px}.apax .a4{--vh:470px}.apax .a5{--vh:430px}.apax .a6{--vh:440px}
 .apax .a1 .bgp{width:320px;right:50%;translate:50% 0;top:34px;border-radius:42px}.apax .a1 .cd{width:calc(100% - 36px);right:18px;top:80px}.apax .a2 .cd,.apax .a3 .cd{width:calc(100% - 36px);bottom:28px}.apax .ga{width:260px;top:30px}.apax .ga b{font-size:58px}.apax .a4 .cd{translate:-50% 0;width:290px;top:30px}.apax .a4 .ln{width:100%}.apax .sy{right:18px;top:26px;font-size:15px;line-height:20px;padding:11px 16px}.apax .a5 .cd{width:calc(100% - 36px);right:18px;bottom:28px}.apax .a6 .cd{width:290px;top:44px}.apax .rg{top:215px}}
+/* breathing room: every visual scaled down in proportion */
+@media(min-width:1101px){.apax .a3 .ga{top:4px}.apax .a3 .cd{bottom:-14px}}
+.apax{--as:.78}.apax .a1 .vz,.apax .a3 .vz,.apax .a5 .vz,.apax .a6 .vz,.apax .a2 .cd,.apax .a4 .cd{scale:var(--as)}
+@media(max-width:1100px){.apax{--as:.84}}@media(max-width:759px){.apax{--as:.86}.apax .a1{--vh:380px}.apax .a2{--vh:310px}.apax .a3{--vh:335px}.apax .a4{--vh:440px}.apax .a5{--vh:440px}.apax .a6{--vh:410px}}
 @media(prefers-reduced-motion:reduce){.apax *{transition:none!important}}
 
 /* key screens taken apart */
