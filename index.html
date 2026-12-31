@@ -502,7 +502,7 @@ a.mo-row:hover .mo-ar,a.mo-row:focus-visible .mo-ar{opacity:1;transform:none}
 .hero2 .low{display:flex;justify-content:center;align-items:center}
 /* Hero 小圖固定 8:5，產品完整露出；上下用負邊距，圖變高也不會推動標題行距 */
 .hero2 .mega .shot{aspect-ratio:8/5;height:auto;width:min(100%,calc(var(--s)*1.52));align-self:center;margin-block:calc(var(--s)*-.4)}.hero2 .mega .l2 .shot,.hero2 .mega .l3 .shot{justify-self:end}
-@container f (max-width:700px){.hero2 .mega .shot,.hero2 .mega .l3 .shot{width:132px}.hero2 .mega .l1 .shot{align-self:end;margin-block:-60px 5px}.hero2 .mega .l2 .shot{width:112px;justify-self:start}.hero2 .mega .l3 .shot{align-self:start;margin-block:5px -60px}}
+@container f (max-width:700px){.hero2 .mega .shot,.hero2 .mega .l3 .shot{width:132px}.hero2 .mega .l1 .shot{align-self:end;margin-block:-60px 5px}.hero2 .mega .l2 .shot{width:112px;justify-self:start}.hero2 .mega .l3 .shot{align-self:start;margin-block:5px -60px}.hero2 .mega .l3{position:relative}html[data-lang=en] .hero2 .mega .l3 .shot{display:block;position:absolute;right:0;top:calc(100% + 4px);margin:0}}
 .hero2 .low .pod{width:min(640px,100%);max-width:none;margin:0 auto}
 @container f (max-width:1000px){.hero2>.say:not(.frame):not(.cols12){top:24px!important;width:calc((100% - var(--g)*2)*.5)}}
 @container f (max-width:700px){.hero2>.say:not(.frame):not(.cols12){position:relative;top:auto;right:auto;width:auto;max-width:none;margin-inline:var(--g)}}
