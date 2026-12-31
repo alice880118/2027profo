@@ -521,10 +521,17 @@ a.mo-row:hover .mo-ar,a.mo-row:focus-visible .mo-ar{opacity:1;transform:none}
 #dock:not([data-w="390"]) .tocl button::before{display:block;content:"";position:absolute;left:0;top:50%;bottom:auto;width:12px;height:1px;background:#ffffff8c;transition:width .25s,background-color .25s,height .25s}
 #dock:not([data-w="390"]) .tocl button[aria-current]::before{width:20px;height:2px;margin-top:-.5px;background:#6f98ff}
 #dock:not([data-w="390"]) .tocl button i{display:none}
-#dock:not([data-w="390"]) .toc:hover,#dock:not([data-w="390"]) .toc:focus-within{background:rgba(18,19,20,.9)}
-#dock:not([data-w="390"]) .toc:hover .tocl button,#dock:not([data-w="390"]) .toc:focus-within .tocl button{max-width:220px;padding-right:12px;color:#cdd4da}
+#dock:not([data-w="390"]) .toc:not(.shut):hover,#dock:not([data-w="390"]) .toc:not(.shut):focus-within{background:rgba(18,19,20,.9)}
+#dock:not([data-w="390"]) .toc:not(.shut):hover .tocl button,#dock:not([data-w="390"]) .toc:not(.shut):focus-within .tocl button{max-width:220px;padding-right:12px;color:#cdd4da}
 #dock:not([data-w="390"]) .toc .tocl button:hover,#dock:not([data-w="390"]) .toc .tocl button[aria-current]{color:#fff}
 #dock:not([data-w="390"]) .toc .tocl button:hover::before{width:20px;background:#fff}
+/* 手機段落清單：從標籤往上長出來，捲動就收回標籤 */
+#dock[data-w="390"] .toc{transition:opacity .35s,transform .35s cubic-bezier(.4,0,.2,1),visibility .35s}
+#dock[data-w="390"] .tocl{display:flex;visibility:hidden;opacity:0;pointer-events:none;clip-path:inset(100% -4px -4px);transform:translateY(8px);transition:clip-path .28s cubic-bezier(.4,0,.2,1),transform .28s cubic-bezier(.4,0,.2,1),opacity .16s .12s,visibility 0s .28s}
+#dock[data-w="390"] .open .tocl{visibility:inherit;opacity:1;pointer-events:auto;clip-path:inset(-4px);transform:none;transition:clip-path .46s cubic-bezier(.16,1,.3,1),transform .46s cubic-bezier(.16,1,.3,1),opacity .14s,visibility 0s}
+#dock[data-w="390"] .tocl button{opacity:0;transform:translateY(10px);transition:opacity .14s,transform .28s cubic-bezier(.4,0,.2,1)}
+#dock[data-w="390"] .open .tocl button{opacity:1;transform:none;transition:opacity .3s calc(var(--r,0)*32ms + 40ms),transform .46s cubic-bezier(.16,1,.3,1) calc(var(--r,0)*32ms + 40ms)}
+@media(prefers-reduced-motion:reduce){#dock[data-w="390"] .toc{transition:opacity .2s,visibility .2s}#dock[data-w="390"] .tocl,#dock[data-w="390"] .open .tocl{clip-path:none;transform:none;transition:opacity .15s,visibility .15s}#dock[data-w="390"] .tocl button,#dock[data-w="390"] .open .tocl button{opacity:1;transform:none;transition:none}}
 
 /* 服務頁起點切換：跟首頁 CTA 一樣，背景變藍時改成白底藍字＋白框 */
 .stage[data-t=p] .pod [aria-selected=true]{background:#fff;color:var(--vi);--bc:var(--vi)}
@@ -1364,7 +1371,11 @@ const HELP=false;
  let cs='',act=-1,mute=false,seenS={},asked=new Set(),ht=0,hd2=0,nt=0,opened=false,btns=[],tab='c',nx=null,busy=0,nudged={},nN=0;
  const place=()=>{const r=$('#stage').getBoundingClientRect();dock.style.setProperty('--dl',Math.max(0,r.left)+'px');dock.style.setProperty('--dw',Math.min(innerWidth,r.width)+'px');dock.dataset.w=W};
  const label=()=>{const C=CASES[cs];if(!C)return;btns.forEach((b,k)=>{b.firstChild.textContent=C.toc[k][i8()]});tt.textContent=act>=0?`${act+1}/${C.toc.length}  ${C.toc[act][i8()]}`:'';inp.placeholder=tr('輸入問題，例如：要做多久？','Type a question, e.g. how long?');inp.setAttribute('aria-label',tr('輸入你的問題','Your question'))};
- let auto=0;const sec=k=>$(`#${cs}-${k+1}`),goS=k=>{auto=performance.now()+1800;toc.classList.remove('open');tt.setAttribute('aria-expanded','false');k?jump(`${cs}-${k+1}`):go(0)};
+ // 段落清單：只有點標籤才展開，一捲動就收合；桌機滑過展開的文字同樣收回刻度，滑鼠再移動才展開
+ let oy=0;const fold=()=>{if(!toc.classList.contains('open'))return;if(tl.contains(document.activeElement))tt.focus({preventScroll:true});toc.classList.remove('open');tt.setAttribute('aria-expanded','false')};
+ addEventListener('scroll',()=>{if(Math.abs(scrollY-oy)<10)return;fold();if(!toc.querySelector(':focus-visible'))toc.classList.add('shut')},{passive:true});
+ ['pointerenter','pointermove','pointerdown','focusin'].forEach(k=>toc.addEventListener(k,()=>{oy=scrollY;toc.classList.remove('shut')},{passive:true}));
+ let auto=0;const sec=k=>$(`#${cs}-${k+1}`),goS=k=>{auto=performance.now()+1800;fold();k?jump(`${cs}-${k+1}`):go(0)};
  const hide=()=>{clearTimeout(hd2);hint.hidden=true;hint.textContent=''},noNud=()=>{clearTimeout(nt);nud.hidden=true;nud.textContent=''};
  const left=t=>CASES[cs].qa.filter(q=>q.t===t&&!asked.has(q)).sort((a,b)=>t==='c'?Math.abs(a.s-act)-Math.abs(b.s-act):0);
  const suggest=k=>{if(!HELP||mute||opened||toc.classList.contains('off')||!nud.hidden||seenS[cs+k]||dock.classList.contains('low8'))return;const l=left('c').filter(q=>q.s===k);if(!l.length)return;seenS[cs+k]=1;hide();l.slice(0,W<=390?1:2).forEach(q=>{const b=el('button','',q.q[i8()]);b.onclick=()=>{open8(true);answer(q)};hint.append(b)});hint.hidden=false;hd2=setTimeout(hide,9000)};
@@ -1408,12 +1419,12 @@ const HELP=false;
  orb.onclick=()=>{open8();unpend()};$('.chat .x').onclick=()=>close8(true);chat.addEventListener('keydown',e=>{if(e.key==='Escape')close8(true)});chat.addEventListener('wheel',e=>e.stopPropagation());log.setAttribute('data-lenis-prevent','');
  // 手機鍵盤打開時，把輸入列推到鍵盤上面
  if(window.visualViewport)['resize','scroll'].forEach(k=>visualViewport.addEventListener(k,()=>{const v=visualViewport,b=innerHeight-v.height-v.offsetTop;dock.style.setProperty('--kb',b>80&&v.scale<1.05?b+'px':'0px')}));
- tt.onclick=()=>{const v=toc.classList.toggle('open');tt.setAttribute('aria-expanded',v)};
+ tt.onclick=()=>{oy=scrollY;const v=toc.classList.toggle('open');tt.setAttribute('aria-expanded',v)};
  // 滑得很快：問一次要不要換個作品看
  let ys=[],ui=0;['wheel','touchmove'].forEach(k=>addEventListener(k,()=>ui=performance.now(),{passive:true}));addEventListener('keydown',e=>{if(/^(Page|Arrow|End|Space| )/.test(e.key))ui=performance.now()});
  let pend8=null;const nudge=()=>{nudged[cs]=1;nN++;hide();clearTimeout(ht);const K=Object.keys(CASES),i=K.indexOf(cs);pend8=K.slice(i+1).concat(K.slice(0,i)).slice(0,3);orb.dataset.n=1;orb.classList.remove('wig');void orb.offsetWidth;orb.classList.add('wig')};const unpend=()=>{if(!pend8)return;const ids=pend8;pend8=null;delete orb.dataset.n;orb.classList.remove('wig');log.append(el('p','it',tr('想先看看別的作品嗎？這幾個也可以參考：','Want to see another project first? Try one of these:')),works8(ids));log.scrollTop=log.scrollHeight};
  const rush=n=>{if(!HELP)return;const y=scrollY,vh=innerHeight;ys.push([n,y]);while(ys.length&&n-ys[0][0]>1300)ys.shift();if(opened||mute||nudged[cs]||nN>1||!nud.hidden||n<auto||n-ui>700||toc.classList.contains('off'))return;if(y-ys[0][1]>vh*2.2){ys=[];nudge()}};
- const enter=()=>{const v=CASES[cur]?cur:'';if(v===cs)return;cs=v;pend8=null;delete orb.dataset.n;orb.classList.remove('wig');act=-1;hide();noNud();close8(false);log.textContent='';nx=null;busy++;mute=false;tab='c';asked=new Set();ys=[];auto=performance.now()+1200;dock.hidden=!v;if(!v)return;tl.textContent='';btns=CASES[v].toc.map((t,k)=>{const b=el('button');b.append(document.createTextNode(t[0]),el('i'));b.onclick=()=>goS(k);tl.append(b);return b});place();label();dispatchEvent(new Event('casein'))};
+ const enter=()=>{const v=CASES[cur]?cur:'';if(v===cs)return;cs=v;fold();pend8=null;delete orb.dataset.n;orb.classList.remove('wig');act=-1;hide();noNud();close8(false);log.textContent='';nx=null;busy++;mute=false;tab='c';asked=new Set();ys=[];auto=performance.now()+1200;dock.hidden=!v;if(!v)return;tl.textContent='';btns=CASES[v].toc.map((t,k)=>{const b=el('button');b.append(document.createTextNode(t[0]),el('i'));b.onclick=()=>goS(k);b.style.setProperty('--r',CASES[v].toc.length-1-k);tl.append(b);return b});place();label();dispatchEvent(new Event('casein'))};
  const fx=[orb.querySelector('canvas'),$('.chat .fc')].map(c=>c.getContext('2d'));let bt=0;const face=n=>{if(!HELP||n-bt<90)return;bt=n;const ox=fx[opened?1:0],t=n/1000,s=28;ox.clearRect(0,0,s,s);const lx=Math.cos(t*.8)*.5;for(let j=0;j<s;j++)for(let i=0;i<s;i++){const u=(i+.5)/s-.5,v=(j+.5)/s-.5,d=Math.hypot(u,v);if(d>.49)continue;const z=Math.sqrt(1-(d/.49)**2),b=.2+.9*(u/.49*lx-v/.49*.5+z*.55);if(b>B8[(j&7)*8+(i&7)]){ox.fillStyle=opened?'#4d7cf5':'#cdd4da';ox.fillRect(i,j,1,1)}}const bl=t%3.6<.16;ox.fillStyle='#121314';ox.fillRect(7,9,14,9);ox.fillStyle='#fff';ox.fillRect(10,bl?13:11,2,bl?1:5);ox.fillRect(16,bl?13:11,2,bl?1:5)};
  const tick8=n=>{enter();if(cs){const C=CASES[cs],vh=innerHeight;let k=0;for(let i=0;i<C.toc.length;i++){const e=sec(i),t=(i?e.querySelector('.hd'):e).getBoundingClientRect().top;if(t<vh*.55)k=i}const a=sec(k).getBoundingClientRect(),nxt=k<C.toc.length-1?sec(k+1).getBoundingClientRect().top:a.bottom;btns.forEach((b,i)=>b.style.setProperty('--p',i!==k?0:clamp((vh*.55-a.top)/(nxt-a.top||1),.06,1).toFixed(3)));if(k!==act){act=k;btns.forEach((b,i)=>i===k?b.setAttribute('aria-current','true'):b.removeAttribute('aria-current'));label();clearTimeout(ht);hide();ht=setTimeout(()=>{if(cs&&act===k)suggest(k)},k?1400:2600)}
   {const fr=$('#foot').getBoundingClientRect(),nr=$(`#v-${cs} .nx`).getBoundingClientRect();toc.classList.toggle('off',nr.top<vh*.7);const lo=fr.bottom<vh+90;if(lo!==dock.classList.contains('low8')){dock.classList.toggle('low8',lo);if(lo)hide()}if(nr.top<vh*.7){if(!nud.hidden)noNud();if(!hint.hidden)hide()}}rush(n);face(n)}requestAnimationFrame(tick8)};requestAnimationFrame(tick8);
