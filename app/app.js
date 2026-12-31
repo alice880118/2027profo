@@ -417,3 +417,24 @@ document.querySelectorAll('[data-apgo]').forEach(b=>b.addEventListener('click',(
 say();
 box.__ap={act,show,start,jump,get s(){return{cur,task,step,done,pos,pend,o,ov,sheet:sheet&&sheet.k,px}}};
 })();
+
+/* key screens taken apart (#xpl) */
+(()=>{const X=document.getElementById('xpl');if(!X)return;const calm=matchMedia('(prefers-reduced-motion:reduce)').matches,$=q=>X.querySelector(q),A=q=>[...X.querySelectorAll(q)];
+const st=$('.xst'),d=$('.xd'),base=$('.xb'),ln=$('.xln path'),dot=$('.xln circle'),tg=$('.xtg'),go=$('.xgo');let key='home',cur=0,apart=true,tm=0,tx=26,ty=9,x=26,y=9,raf=0,live=0,until=0,drag=null;
+const url=k=>`url(app/k-${k}.webp)`,notes=()=>A(`[data-xn="${key}"] button`);
+const pick=i=>{cur=i;notes().forEach((b,n)=>b.setAttribute('aria-pressed',n===i));A('.xl').forEach((l,n)=>l.classList.toggle('on',n===i));wake(900)};
+const build=()=>{A('.xl').forEach(l=>l.remove());base.style.backgroundImage=url(key);base.textContent='';notes().forEach((b,i)=>{const [l,t,w,h]=b.dataset.xr.split(',').map(Number),e=document.createElement('div');e.className='xl';e.style.cssText=`left:${l}px;top:${t}px;width:${w}px;height:${h}px;background-image:${url(key)};background-position:${-l}px ${-t}px`;e.dataset.i=i;d.append(e);const o=document.createElement('i');o.className='xh';o.dataset.i=i;o.style.cssText=`left:${l}px;top:${t}px;width:${w}px;height:${h}px`;base.append(o)})};
+const set=on=>{apart=on;tg.setAttribute('aria-pressed',on);X.classList.toggle('flat',!on);if(!on){tx=0;ty=0}else{tx=26;ty=9}wake(1000)};
+const open=k=>{if(k===key&&apart)return;A('[data-xk]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.xk===k);if(b.dataset.xk===k)go.dataset.apjump=b.dataset.xj});A('[data-xn]').forEach(o=>o.hidden=o.dataset.xn!==k);
+ clearTimeout(tm);X.classList.add('flat');key=k;const im=new Image();im.src=`app/k-${k}.webp`;const w=new Promise(r=>tm=setTimeout(r,calm?0:300));Promise.all([w,im.decode().catch(()=>{})]).then(()=>{if(key!==k)return;build();pick(0);d.getBoundingClientRect();set(true)})};
+const line=()=>{const l=A('.xl')[cur],b=notes()[cur];if(!l||!b)return;const R=X.getBoundingClientRect(),p=l.getBoundingClientRect(),q=b.getBoundingClientRect(),x1=p.right-R.left-4,y1=p.top-R.top+p.height/2,x2=q.left-R.left-12,y2=q.top-R.top+33;ln.setAttribute('d',`M${x1} ${y1}H${Math.max(x1,x2-46)}L${x2} ${y2}`);dot.setAttribute('cx',x1);dot.setAttribute('cy',y1)};
+const tick=()=>{raf=0;x+=(tx-x)*(calm?1:.1);y+=(ty-y)*(calm?1:.1);d.style.setProperty('--xry',x.toFixed(2)+'deg');d.style.setProperty('--xrx',y.toFixed(2)+'deg');line();if(live&&(performance.now()<until||Math.abs(tx-x)+Math.abs(ty-y)>.05))raf=requestAnimationFrame(tick)};
+const wake=ms=>{until=Math.max(until,performance.now()+ms);if(!raf)raf=requestAnimationFrame(tick)};
+X.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||!apart||drag)return;const r=X.getBoundingClientRect();tx=26+((e.clientX-r.left)/r.width-.5)*26;ty=9-((e.clientY-r.top)/r.height-.5)*18;wake(100)});
+st.addEventListener('pointerdown',e=>{drag={x:e.clientX,y:e.clientY,tx,ty}});
+addEventListener('pointermove',e=>{if(!drag)return;tx=Math.max(-42,Math.min(48,drag.tx+(e.clientX-drag.x)*.28));if(e.pointerType!=='touch')ty=Math.max(-14,Math.min(26,drag.ty-(e.clientY-drag.y)*.16));wake(100)});
+['pointerup','pointercancel'].forEach(n=>addEventListener(n,()=>drag=null));
+X.addEventListener('click',e=>{const k=e.target.closest('[data-xk]'),n=e.target.closest('[data-xr]'),l=e.target.closest('.xl,.xh');if(k)open(k.dataset.xk);else if(n){if(!apart)set(true);pick(notes().indexOf(n))}else if(l){if(!apart)set(true);pick(+l.dataset.i)}else if(e.target.closest('.xtg'))set(!apart)});
+A('[data-xr]').forEach(b=>b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'&&apart)pick(notes().indexOf(b))}));
+d.addEventListener('transitionend',()=>wake(120));addEventListener('resize',()=>wake(200));new MutationObserver(()=>wake(300)).observe(document.documentElement,{attributes:true,attributeFilter:['data-lang']});
+X.classList.add('flat');let first=1;new IntersectionObserver(l=>{const v=l[l.length-1];live=v.isIntersecting;if(live&&first===1){first=2;build();pick(0)}if(v.intersectionRatio>.3&&first===2){first=0;set(true);A('[data-xk]').forEach(b=>{new Image().src=`app/k-${b.dataset.xk}.webp`})}if(live)wake(300)},{threshold:[0,.3]}).observe(X)})();
