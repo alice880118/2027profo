@@ -224,10 +224,10 @@
 .aplineup::before{content:"";position:absolute;inset:18% 14% -30%;background:radial-gradient(closest-side,rgba(112,83,243,.55),transparent) 18% 50%/62% 100% no-repeat,radial-gradient(closest-side,rgba(118,186,178,.42),transparent) 88% 50%/62% 100% no-repeat;filter:blur(20px)}
 .aplineup .apm{align-self:start}
 .aplineup .apm:nth-child(1),.aplineup .apm:nth-child(5){margin-top:46%}.aplineup .apm:nth-child(2),.aplineup .apm:nth-child(4){margin-top:24%}
-.aplineup .roll9 img{animation:aproll 26s ease-in-out infinite}
+.aplineup .roll9 img{animation:aproll 13s cubic-bezier(.22,.75,.2,1) infinite}
 .roll9>span>span::before{content:"";position:absolute;z-index:1;inset:0 0 auto;aspect-ratio:780/100;background:#000 url(status.webp) 0 0/100% auto no-repeat}.roll9 em{z-index:2}
 .aplineup:hover .roll9 img{animation-play-state:paused}
-@keyframes aproll{0%,12%{transform:none}48%,58%{transform:translateY(-38%)}94%,to{transform:none}}
+@keyframes aproll{0%,16%{transform:none}26%,40%{transform:translateY(-19%)}50%,74%{transform:translateY(-38%)}88%,to{transform:none}}
 .apd{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
 .apd>.c+.c{border-left:1px dashed var(--ln)}
 .apd .tx{display:flex;flex-direction:column;justify-content:center;padding-bottom:40px}

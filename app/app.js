@@ -100,7 +100,7 @@ const liq=(p,s,l)=>s==='buy'?p*(1-1/l+.005):p*(1+1/l-.005);
 
 /* ---------- shell ---------- */
 box.innerHTML=`<div class="aptasks"><p class="m apk">${T('選一個任務','Pick a task')}</p><ol>${TASKS.map((t,i)=>`<li><button type="button" class="apt" data-t9="${i}" aria-pressed="false"><b aria-hidden="true"></b><span>${T(t.n[0],t.n[1])}</span></button></li>`).join('')}</ol><p class="apstep" role="status"></p></div>
-<div class="apstage"><div class="apscale"><div class="apph" role="region" aria-label="DEXLESS iOS app demo"><i class="apb1"></i><i class="apb2"></i><i class="apb3"></i><i class="apb4"></i><div class="apscr" lang="en" data-lenis-prevent><div class="apvw"></div><div class="apov"></div><div class="aptoast" role="status"></div><i class="apisl"></i></div></div></div></div>
+<div class="apstage"><div class="apscale"><div class="apph" role="region" aria-label="DEXLESS iOS app demo"><i class="apb1"></i><i class="apb2"></i><i class="apb3"></i><i class="apb4"></i><div class="apscr" lang="en"><div class="apvw"></div><div class="apov"></div><div class="aptoast" role="status"></div><i class="apisl"></i></div></div></div></div>
 <div class="apnote"><p class="m apk">${T('設計說明','Design note')}</p><div class="apnb" aria-live="polite"></div><p class="apsim">${T('畫面取自我的 Figma 設計稿，價格與帳戶皆為模擬。','Screens come from my Figma file. Prices and accounts are simulated.')}</p><button type="button" class="btn line apre"><span class="z" lang="zh-Hant">重新開始</span><span class="e" lang="en">Start over</span></button></div>`;
 const $=s=>box.querySelector(s),scr=$('.apscr'),vw=$('.apvw'),ovl=$('.apov'),toastEl=$('.aptoast'),stage=$('.apstage'),scale=$('.apscale');
 const fit=()=>{const w=stage.clientWidth,k=Math.max(.68,Math.min(1,w/412,Math.max(620,innerHeight-90)/866));scale.style.setProperty('--k',k.toFixed(4))};
@@ -310,6 +310,14 @@ box.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(sheet){sheetClo
 let tm=0;new IntersectionObserver(a=>{const on=a[a.length-1].isIntersecting;clearInterval(tm);if(on)tm=setInterval(tickP,1000)},{threshold:0}).observe(stage);
 // load the first screen only when the demo is close
 const io=new IntersectionObserver(a=>{if(!a.some(x=>x.isIntersecting))return;io.disconnect();start(0);setTimeout(()=>['on2','on3','home','bars','ticker','chathead','brief','trade','signal'].forEach(n=>{new Image().src=U(n)}),900)},{rootMargin:'900px 0px'});io.observe(box);
+// Wheel: the page keeps its own smooth scroll while passing over the phone; the app scrolls only after the pointer has moved inside it.
+{let last=0,mine=false,armed=false,pageAt=0,L=null;
+scr.addEventListener('pointermove',e=>{if((e.movementX||e.movementY)&&performance.now()-pageAt>300)armed=true});
+scr.addEventListener('pointerleave',()=>armed=false);
+addEventListener('wheel',()=>pageAt=performance.now(),{passive:true});
+scr.addEventListener('wheel',e=>{if(e.ctrlKey)return;const t=performance.now();
+ if(t-last>200){L=null;let n=e.target;while(n&&n!==scr){if(n.scrollHeight>n.clientHeight+1&&/auto|scroll/.test(getComputedStyle(n).overflowY)){const d=e.deltaY;if(d>0?n.scrollTop+n.clientHeight<n.scrollHeight-1:n.scrollTop>0){L=n;break}}n=n.parentElement}mine=armed&&!!L;if(L)L.style.overscrollBehavior=mine?'contain':'auto';if(!mine)armed=false}
+ last=t;if(mine)e.stopPropagation()},{passive:true})}
 document.querySelectorAll('[data-apgo]').forEach(b=>b.addEventListener('click',()=>{const n=document.querySelectorAll('.tocl button')[1];n?n.click():document.getElementById('dexless-ios-2').scrollIntoView()}));
 say();
 box.__ap={act,show,start,get s(){return{cur,task,step,done,pos,pend,o,ov,sheet:sheet&&sheet.k,px}}};
