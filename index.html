@@ -8,6 +8,8 @@
 window.pickW=()=>{const v=Math.min(innerWidth,document.documentElement.clientWidth+20);return v<700?390:v<1100?768:1440};
 window.setW=W=>{const r=document.documentElement,Z=Math.min(1,r.clientWidth/W),h=innerHeight/Z,p=(k,v)=>r.style.setProperty(k,v);p('--w',W+'px');p('--z',Z);p('--vv',h+'px');p('--av',Math.min(h,W<=768?1100:1000)+'px');return Z};
 setW(pickW());
+/* Loading and page transition canvas. iOS 26 Safari cuts position:fixed off at the top of its floating address bar, so the canvas sits in the page itself (absolute) and follows the scroll. P: extra height above the view; on touch screens it reaches the bottom of the physical screen */
+window.COV={P:120,size(c){const h=navigator.maxTouchPoints?Math.max(innerHeight,screen.height):innerHeight;c.style.height=h+COV.P+'px';COV.pin(c);return[c.clientWidth,h+COV.P,COV.P+innerHeight/2]},pin(c){const t=scrollY-COV.P+'px';if(c.style.top!==t)c.style.top=t}};
 /* A site image that fails to load (weak mobile signal) is tried again, then once more when the connection or the tab comes back */
 (()=>{const out=new Set(),go=m=>{const s=m.getAttribute('src');if(s)m.src=s.replace(/[?&]rt=\d+$/,'')+'?rt='+Date.now()};
 addEventListener('error',e=>{const m=e.target,s=m.tagName==='IMG'&&m.getAttribute('src');if(!s||/^(data|blob):/.test(s))return;const n=+(m.dataset.rt||0)+1;if(n>5){out.add(m);return}m.dataset.rt=n;setTimeout(()=>{if(m.getAttribute('src')===s)go(m)},700*n*n)},true);
@@ -329,9 +331,9 @@ button.item[aria-pressed=true]>span:last-child{transform:translateX(14px)}
 .links .wmc li a{padding:6px 0}
 .dots #kit{box-shadow:none;background:none}
 /* 切頁長條 */
-.wipe{position:fixed;inset:0;z-index:9999;display:none;pointer-events:none}
+.wipe{position:absolute;left:0;top:0;z-index:9999;display:none;pointer-events:none}
 .wipe.on{display:block;pointer-events:auto}
-.wipe{width:100vw;height:100vh}
+.wipe{width:100%;touch-action:none}
 .vidf{position:relative;background:#000}
 .vidf video{display:block;width:100%;aspect-ratio:16/9;object-fit:cover;background:#000}
 /* 小幫手送出鈕縮小 */
@@ -772,8 +774,8 @@ html.mopen{overflow:hidden;scrollbar-gutter:stable}html.mopen,html.mopen body{ba
 </style><link rel="stylesheet" href="app/app.css"><link rel="stylesheet" href="rwd/rw.css"><link rel="stylesheet" href="gd/gd.css"><link rel="stylesheet" href="pobbi/pobbi.css">
 <style>
 /* 開站 Loading */
-#ldr{position:fixed;left:0;top:0;width:100%;height:100%;height:100lvh;z-index:99;background:#265bea;touch-action:none}#ldr.out{background:none;pointer-events:none}
-html.ld body{background:#265bea}html.ld.js .h.in i{opacity:0;transform:translateY(.42em)}
+#ldr{position:absolute;left:0;top:0;width:100%;z-index:99;background:#265bea;touch-action:none}#ldr.out{background:none;pointer-events:none}
+html:is(.ld,.cov) :is(body,.top){background:#265bea}html.ld.js .h.in i{opacity:0;transform:translateY(.42em)}
 </style></head><body>
 <script>
 // 開站 Loading：像素拼出 LIMINAL 標誌（拼好的比例就是進度），載完後像切頁一樣向外散開。只在開啟或重新整理時播放；減少動態時不播
@@ -786,14 +788,14 @@ const F={L:'100100100100111',O:'111101101101111',A:'111101111101101',D:'11010110
 const LG=[131040,2097150,2097150,2097150,2097150,2094078,4186623,4178175,4161663,4128831,4063263,4063263,4128831,4161663,4178175,4186623,2094078,2097150,2097150,2097150,2097150,131040];
 const M=[];for(let j=0;j<22;j++)for(let i=0;i<22;i++)if(LG[j]>>(21-i)&1)M.push({i,j,o:Math.random()*.35+(21-j)/21*.65,a:Math.random()*6.283,d:14+Math.random()*26,h:Math.random()});
 M.sort((a,b)=>a.o-b.o);
-let w,h,cz,cols,rows,cx,cy,md,u,th,dp;const size=()=>{dp=Math.min(devicePixelRatio||1,2);w=c.clientWidth;h=c.clientHeight;c.width=w*dp;c.height=h*dp;x.setTransform(dp,0,0,dp,0,0);cz=w<700?10:14;cols=Math.ceil(w/cz);rows=Math.ceil(h/cz);cx=w/2;cy=Math.min(h,innerHeight)/2;md=Math.hypot(cx,h/2);u=w<700?5:7;th=Float32Array.from({length:cols*rows},Math.random)};
+let w,h,cz,cols,rows,cx,cy,md,u,th,dp;const size=()=>{dp=Math.min(devicePixelRatio||1,2);[w,h,cy]=COV.size(c);c.width=w*dp;c.height=h*dp;x.setTransform(dp,0,0,dp,0,0);cz=w<700?10:14;cols=Math.ceil(w/cz);rows=Math.ceil(h/cz);cx=w/2;md=Math.hypot(cx,h/2);u=w<700?5:7;th=Float32Array.from({length:cols*rows},Math.random)};
 size();addEventListener('resize',size);
 const text=(s,y,q)=>{const g=[...s].map(k=>F[k]),W=g.reduce((n,k)=>n+k.length/5+1,-1);let X=Math.round(cx-W*q/2);g.forEach(k=>{const n=k.length/5;for(let i=0;i<k.length;i++)if(k[i]==='1')x.fillRect(X+(i%n)*q,y+((i/n)|0)*q,q,q);X+=(n+1)*q})};
 let ready=false,p=0,all=0,held=0,out=-1,last=performance.now();
 document.addEventListener('DOMContentLoaded',()=>ready=true);
 const ox=()=>Math.round(cx-11*u),oy=()=>Math.round(cy-11*u-3*u);
 const end=()=>{removeEventListener('resize',size);R.classList.remove('ld');c.remove()};
-const draw=now=>{const dt=Math.max(0,Math.min(50,now-last));last=now;all+=dt;x.clearRect(0,0,w,h);
+const draw=now=>{const dt=Math.max(0,Math.min(50,now-last));last=now;all+=dt;COV.pin(c);x.clearRect(0,0,w,h);
  if(out<0){const ok=ready||all>CAP;p=ok||p<.8?Math.min(1,p+dt/MIN):p+(.96-p)*dt/2500;
   // 背景微微閃爍的像素
   x.fillStyle='#fff';const tk=(all/140)|0;for(let i=0;i<th.length;i+=7){const v=(th[i]*997+tk*.13)%1;if(v<.12){x.globalAlpha=.1*(1-v/.12);x.fillRect((i%cols)*cz,((i/cols)|0)*cz,cz,cz)}}
@@ -928,18 +930,18 @@ const jump=id=>{const e=id&&$('#'+id),t=e&&e.querySelector(':scope>.hd');go(e?(t
 const pick=k=>{['a','b'].forEach(x=>{const on=x===k;$('#t'+x).setAttribute('aria-selected',on);$('#t'+x).tabIndex=on?0:-1;$('#p'+x).hidden=!on});dirty=true};
 let timer;
 // 切頁：藍色像素由四處聚合蓋滿畫面，換好頁後像粒子一樣向外發散消失
-const WIPE=document.createElement('canvas');WIPE.className='wipe';WIPE.setAttribute('aria-hidden','true');document.body.append(WIPE);
-let wiping=false;const wipe=fn=>{if(calm||wiping){fn();return}wiping=true;
- const dpr=Math.min(devicePixelRatio||1,2),w=innerWidth,h=innerHeight,cz=w<700?10:14,cols=Math.ceil(w/cz),rows=Math.ceil(h/cz),N=cols*rows;
- WIPE.width=w*dpr;WIPE.height=h*dpr;const x=WIPE.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);WIPE.classList.add('on');
- const cx=w/2,cy=h/2,md=Math.hypot(cx,cy),th=new Float32Array(N);
+const WIPE=document.createElement('canvas');WIPE.className='wipe';WIPE.setAttribute('aria-hidden','true');document.body.append(WIPE);['wheel','touchmove'].forEach(k=>WIPE.addEventListener(k,e=>{e.preventDefault();e.stopPropagation()},{passive:false}));
+let wiping=false;const wipe=fn=>{if(calm||wiping){fn();return}wiping=true;WIPE.classList.add('on');
+ const dpr=Math.min(devicePixelRatio||1,2),[w,h,cy]=COV.size(WIPE),cz=w<700?10:14,cols=Math.ceil(w/cz),rows=Math.ceil(h/cz),N=cols*rows;
+ WIPE.width=w*dpr;WIPE.height=h*dpr;const x=WIPE.getContext('2d');x.setTransform(dpr,0,0,dpr,0,0);
+ const cx=w/2,md=Math.hypot(cx,cy),th=new Float32Array(N);
  for(let i=0;i<N;i++){const c=i%cols,r=(i/cols)|0,d=Math.hypot(c*cz-cx,r*cz-cy)/md;th[i]=Math.min(.999,Math.random()*.7+(1-d)*.3)}
  const BL='#265bea',D1=460,D2=820,P=[];let t0=performance.now(),ph=1;
- const f=now=>{let p=(now-t0)/(ph===1?D1:D2);x.clearRect(0,0,w,h);
+ const f=now=>{COV.pin(WIPE);let p=(now-t0)/(ph===1?D1:D2);x.clearRect(0,0,w,h);
   if(ph===1){const q=Math.min(1,p*p*(3-2*p));x.fillStyle=BL;for(let i=0;i<N;i++)if(th[i]<q)x.fillRect((i%cols)*cz,((i/cols)|0)*cz,cz+.5,cz+.5);
    x.fillStyle='#fff';for(let i=0;i<N;i+=3)if(th[i]<q&&th[i]>q-.05)x.fillRect((i%cols)*cz+cz*.3,((i/cols)|0)*cz+cz*.3,cz*.4,cz*.4);
    if(p<1)return requestAnimationFrame(f);
-   x.fillStyle=BL;x.fillRect(0,0,w,h);veil=true;try{fn()}finally{requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{veil=false;ph=2;t0=performance.now();for(let i=0;i<N;i++)th[i]=Math.random();requestAnimationFrame(f)},70)))}return}
+   x.fillStyle=BL;x.fillRect(0,0,w,h);root.classList.add('cov');veil=true;try{fn()}finally{COV.pin(WIPE);requestAnimationFrame(()=>requestAnimationFrame(()=>setTimeout(()=>{veil=false;root.classList.remove('cov');ph=2;t0=performance.now();for(let i=0;i<N;i++)th[i]=Math.random();requestAnimationFrame(f)},70)))}return}
   const q=Math.min(1,p);x.fillStyle=BL;
   for(let i=0;i<N;i++){const c=i%cols,r=(i/cols)|0,X=c*cz,Y=r*cz,e=th[i]*.75+Math.hypot(X-cx,Y-cy)/md*.25;
    if(e>q*1.25){x.fillRect(X,Y,cz+.5,cz+.5)}else if(e>q*1.25-.08&&(i%5===0)){const k=(q*1.25-e)/.08,dx=(X-cx)/md,dy=(Y-cy)/md-.35;x.fillStyle=k<.5?'#fff':'#a9c0f9';x.globalAlpha=1-k;const s=cz*(.5-.25*k);x.fillRect(X+dx*k*160,Y+dy*k*160,s,s);x.globalAlpha=1;x.fillStyle=BL}}
