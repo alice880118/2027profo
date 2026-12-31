@@ -393,7 +393,7 @@ box.addEventListener('submit',e=>{e.preventDefault();const i=e.target.querySelec
 box.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(sheet){sheetClose();note(cur)}else if(ov){ovClose();note(cur)}});
 let tm=0;new IntersectionObserver(a=>{const on=a[a.length-1].isIntersecting;clearInterval(tm);if(on)tm=setInterval(tickP,1000)},{threshold:0}).observe(stage);
 // load the first screen only when the demo is close
-const io=new IntersectionObserver(a=>{if(!a.some(x=>x.isIntersecting))return;io.disconnect();start(0);setTimeout(()=>['on2','on3','home','bars','ticker','chathead','brief','trade','signal'].forEach(n=>{new Image().src=U(n)}),900)},{rootMargin:'900px 0px'});io.observe(box);
+const io=new IntersectionObserver(a=>{if(!a.some(x=>x.isIntersecting))return;io.disconnect();if(!jumped)start(0);setTimeout(()=>['on2','on3','home','bars','ticker','chathead','brief','trade','signal'].forEach(n=>{new Image().src=U(n)}),900)},{rootMargin:'900px 0px'});io.observe(box);
 // Wheel: the page keeps its own smooth scroll while passing over the phone; the app scrolls only after the pointer has moved inside it.
 {let last=0,mine=false,armed=false,pageAt=0,L=null;
 scr.addEventListener('pointermove',e=>{if((e.movementX||e.movementY)&&performance.now()-pageAt>300)armed=true});
@@ -403,7 +403,8 @@ scr.addEventListener('wheel',e=>{if(e.ctrlKey)return;const t=performance.now();
  if(t-last>200){L=null;let n=e.target;while(n&&n!==scr){if(n.scrollHeight>n.clientHeight+1&&/auto|scroll/.test(getComputedStyle(n).overflowY)){const d=e.deltaY;if(d>0?n.scrollTop+n.clientHeight<n.scrollHeight-1:n.scrollTop>0){L=n;break}}n=n.parentElement}mine=armed&&!!L;if(L)L.style.overscrollBehavior=mine?'contain':'auto';if(!mine)armed=false}
  last=t;if(mine)e.stopPropagation()},{passive:true})}
 const BS={otype:'trade',book:'trade',tpsl:'trade',unit:'trade',tps:'trade',sacct:'home',snet:'deposit',lang:'fset',mytr:'assets',vdep:'vdet',share:'position',mini:'home'};
-const jump=s=>{const [t,v,y]=s.split(':');task=-1;hist=[];busy++;ovClose();sheetClose(1);clearInterval(anT);
+let jumped=0;
+const jump=s=>{jumped=1;const [t,v,y]=s.split(':');task=-1;hist=[];busy++;ovClose();sheetClose(1);clearInterval(anT);
  if(t==='go'){if(v==='chat')msgs=[];if(v==='trade')view='book';show(v,'none',+y||0);if(v==='ana')analyze()}
  else if(t==='chart'){view='chart';show('trade','none')}
  else if(t==='al'){view='book';show('trade','none');alertC(v,v==='risk'?{lev:100,pc:0,rv:1}:{v:-2251.48,x:4.2})}
@@ -427,7 +428,7 @@ const build=()=>{A('.xl').forEach(l=>l.remove());base.style.backgroundImage=url(
 const set=on=>{apart=on;tg.setAttribute('aria-pressed',on);X.classList.toggle('flat',!on);if(!on){tx=0;ty=0}else{tx=26;ty=9}wake(1000)};
 const open=k=>{if(k===key&&apart)return;A('[data-xk]').forEach(b=>{b.setAttribute('aria-pressed',b.dataset.xk===k);if(b.dataset.xk===k)go.dataset.apjump=b.dataset.xj});A('[data-xn]').forEach(o=>o.hidden=o.dataset.xn!==k);
  clearTimeout(tm);X.classList.add('flat');key=k;const im=new Image();im.src=`app/k-${k}.webp`;const w=new Promise(r=>tm=setTimeout(r,calm?0:300));Promise.all([w,im.decode().catch(()=>{})]).then(()=>{if(key!==k)return;build();pick(0);d.getBoundingClientRect();set(true)})};
-const line=()=>{const l=A('.xl')[cur],b=notes()[cur];if(!l||!b)return;const R=X.getBoundingClientRect(),p=l.getBoundingClientRect(),q=b.getBoundingClientRect(),x1=p.right-R.left-4,y1=p.top-R.top+p.height/2,x2=q.left-R.left-12,y2=q.top-R.top+33;ln.setAttribute('d',`M${x1} ${y1}H${Math.max(x1,x2-46)}L${x2} ${y2}`);dot.setAttribute('cx',x1);dot.setAttribute('cy',y1)};
+const line=()=>{const l=A('.xl')[cur],b=notes()[cur];if(!l||!b)return;const R=X.getBoundingClientRect(),p=l.getBoundingClientRect(),q=b.getBoundingClientRect(),z=R.width/X.offsetWidth||1,x1=(p.right-R.left)/z-4,y1=(p.top-R.top+p.height/2)/z,x2=(q.left-R.left)/z-12,y2=(q.top-R.top)/z+33;ln.setAttribute('d',`M${x1} ${y1}H${Math.max(x1,x2-46)}L${x2} ${y2}`);dot.setAttribute('cx',x1);dot.setAttribute('cy',y1)};
 const tick=()=>{raf=0;x+=(tx-x)*(calm?1:.1);y+=(ty-y)*(calm?1:.1);d.style.setProperty('--xry',x.toFixed(2)+'deg');d.style.setProperty('--xrx',y.toFixed(2)+'deg');line();if(live&&(performance.now()<until||Math.abs(tx-x)+Math.abs(ty-y)>.05))raf=requestAnimationFrame(tick)};
 const wake=ms=>{until=Math.max(until,performance.now()+ms);if(!raf)raf=requestAnimationFrame(tick)};
 X.addEventListener('pointermove',e=>{if(e.pointerType==='touch'||!apart||drag)return;const r=X.getBoundingClientRect();tx=26+((e.clientX-r.left)/r.width-.5)*26;ty=9-((e.clientY-r.top)/r.height-.5)*18;wake(100)});
