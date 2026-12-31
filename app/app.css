@@ -31,7 +31,7 @@
 .apscr li::before,.apscr li::after,.apscr p::before{content:none}
 .apscr img{display:block;max-width:none}
 .apscr svg{display:block;flex:none}
-.apscr :focus-visible{outline:2px solid #dbfd5c;outline-offset:-2px;border-radius:6px}
+.apscr :focus-visible{outline:2px solid rgba(255,255,255,.85);outline-offset:-2px;border-radius:6px}
 .apscr .apbd:focus-visible,.apscr .apch:focus-visible{outline-offset:-3px;border-radius:0}
 .apscr input{font:600 13px/18px Mnr,Manrope,sans-serif;color:#fff;background:none;border:0;padding:0;margin:0;min-width:0;letter-spacing:0;appearance:none;border-radius:0;box-shadow:none;height:auto}
 .apscr input:focus{outline:0}
@@ -52,9 +52,9 @@
 .aptick{position:absolute;left:0;bottom:83px;width:390px;height:36px;background-size:390px 36px;z-index:5}
 /* hint: the next tap in the chosen task */
 .apscr .aphi{z-index:3}
-.apscr .aphi::after{content:"";position:absolute;inset:-3px;border-radius:inherit;box-shadow:0 0 0 2px #dbfd5c,0 0 18px 2px rgba(219,253,92,.45);animation:aphi 1.5s ease-in-out infinite;pointer-events:none}
+.apscr .aphi::after{content:"";position:absolute;left:var(--tx,50%);top:var(--ty,60%);width:26px;height:26px;margin:-13px 0 0 -13px;border-radius:50%;box-sizing:border-box;background:rgba(255,255,255,.42);border:1.5px solid rgba(255,255,255,.95);box-shadow:0 2px 10px rgba(0,0,0,.45);animation:aphi 2s cubic-bezier(.3,.6,.3,1) infinite;pointer-events:none}
 .apscr button.aphi:not(.aph),.apsd.aphi{position:relative}
-@keyframes aphi{50%{opacity:.35;transform:scale(1.025)}}
+@keyframes aphi{0%{transform:scale(1.25);opacity:.75;box-shadow:0 2px 10px rgba(0,0,0,.45),0 0 0 0 rgba(255,255,255,0)}28%{transform:scale(.8);opacity:1;box-shadow:0 1px 4px rgba(0,0,0,.45),0 0 0 0 rgba(255,255,255,.6)}75%{transform:scale(1.1);opacity:.9;box-shadow:0 2px 10px rgba(0,0,0,.45),0 0 0 20px rgba(255,255,255,0)}to{transform:scale(1.25);opacity:.75;box-shadow:0 2px 10px rgba(0,0,0,.45),0 0 0 0 rgba(255,255,255,0)}}
 .in-push{animation:appin .36s cubic-bezier(.22,.8,.3,1)}.out-push{animation:appot .36s cubic-bezier(.22,.8,.3,1) both}
 .in-pop{animation:appot .36s cubic-bezier(.22,.8,.3,1) reverse}.out-pop{z-index:3;animation:appin .36s cubic-bezier(.22,.8,.3,1) reverse both}
 .in-fade{animation:apfd .22s ease-out}
@@ -237,7 +237,7 @@
 .apd dt{font:400 14px/24px var(--sans);opacity:.72}.apd dd{margin:0;font:400 15px/24px var(--sans)}
 .apfoc{position:relative;height:clamp(400px,40vw,600px);overflow:hidden;background:#000}
 .apfoc .apm{position:absolute;width:min(76%,430px);left:50%;transform:translateX(-50%);top:var(--y,8%)}
-.apfoc .foc{position:absolute;left:var(--x1);top:var(--y1);width:var(--w1);height:var(--h1);border-radius:3cqw;box-shadow:0 0 0 300cqw rgba(0,0,0,.6),0 0 0 .5cqw #dbfd5c}
+.apfoc .foc{position:absolute;left:var(--x1);top:var(--y1);width:var(--w1);height:var(--h1);border-radius:3cqw;box-shadow:0 0 0 300cqw rgba(0,0,0,.6)}
 @media(max-width:1100px){#apdemo{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);gap:32px;padding:44px 32px}.aptasks{grid-column:1;grid-row:1;align-self:end}.apnote{grid-column:1;grid-row:2;align-self:start}.apstage{grid-column:2;grid-row:1/3}.apnb{min-height:200px}}
 @media(max-width:759px){#apdemo{grid-template-columns:minmax(0,1fr);gap:26px;padding:28px 0 36px}.aptasks,.apnote,.apstage{grid-column:1;grid-row:auto}.aptasks,.apnote{padding:0 18px}.apt{min-height:50px;font-size:15px}.apstep{min-height:52px;margin-top:14px}.apstage{scroll-margin-top:74px;padding:0 6px}.apnb{min-height:150px}
 .apd{grid-template-columns:minmax(0,1fr)}.apd>.c+.c{border-left:0;border-top:1px dashed var(--ln)}.apd .vis{order:-1}.apd>.vis+.c,.apd>.c.tx{border-top:1px dashed var(--ln)}.apd>.vis{border-top:0!important}
@@ -279,7 +279,7 @@
 /* ---------- page: alerts and screen index ---------- */
 .r.apal6{display:grid;grid-template-columns:repeat(3,minmax(0,1fr))}.apal6>.c{border-left:0!important;display:flex;flex-direction:column}.apal6>.c+.c:not(:nth-child(3n+1)){border-left:1px dashed var(--ln)!important}.apal6>.c:nth-child(n+4){border-top:1px dashed var(--ln)}
 .apal6 .pv{position:relative;display:block;width:100%;height:clamp(300px,30vw,440px);overflow:hidden;background:#000;border:0;padding:0;margin:0;cursor:pointer}.apal6 .pv .apm{position:absolute;width:min(74%,330px);left:50%;transform:translateX(-50%);top:var(--y,8%);transition:transform .5s cubic-bezier(.2,.8,.2,1)}.apal6 .pv:hover .apm{transform:translateX(-50%) translateY(-8px)}
-.apal6 .pv:focus-visible,.apw button:focus-visible{outline:2px solid #dbfd5c;outline-offset:-3px}
+.apal6 .pv:focus-visible,.apw button:focus-visible{outline:2px solid rgba(255,255,255,.85);outline-offset:-3px}
 .apal6 .bt{padding:26px 40px 34px;flex:1;display:flex;flex-direction:column}.apal6 h3{margin:0 0 10px;font-weight:500}.apal6 .bd{margin:0 0 18px;max-width:26em}.apal6 .m{margin:auto 0 0}
 .apw{padding:30px 0 34px}.apw+.apw{border-top:1px dashed var(--ln)}.apw h3{display:flex;gap:12px;align-items:baseline;margin:0 40px 18px;font-weight:500}.apw h3 small{font:400 14px/20px var(--sans);opacity:.6}
 .apw ul{list-style:none;margin:0;padding:0 40px 10px;display:flex;gap:18px;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:var(--ln) transparent}.apw li{flex:none;width:156px;margin:0;padding:0}.apw li::before,.apw li::after{content:none}

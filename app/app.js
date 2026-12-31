@@ -374,7 +374,7 @@ const say=()=>{const p=$('.apstep'),t=TASKS[task];box.querySelectorAll('.apt').f
 const adv=k=>{const t=TASKS[task];if(t&&step<t.s.length){const w=t.s[step][0];if(k===w){step++;if(step>=t.s.length)done[task]=1}else if(k.startsWith('go:')){const j=t.s.findIndex((s,i)=>i>=step&&s[0]===k);if(j>=0){step=j+1;if(step>=t.s.length)done[task]=1}}}say();hint()};
 const hint=x=>{requestAnimationFrame(()=>{scr.querySelectorAll('.aphi').forEach(e=>e.classList.remove('aphi'));const t=TASKS[task];let k=x||(t&&step<t.s.length?t.s[step][0]:null);if(!k)return;const root=vw.lastElementChild;
  if(k.startsWith('lev:')&&root?.querySelector('.aplm')?.hidden)k='levm';
- const e=[...scr.querySelectorAll(`[data-k="${k}"]`)].find(e=>!e.closest('[inert],[hidden]')&&(!sheet||sheet.el.contains(e)||k==='sx')&&(!ov||ovl.contains(e)||ov!=='brief'));if(!e)return;e.classList.add('aphi');
+ const e=[...scr.querySelectorAll(`[data-k="${k}"]`)].find(e=>!e.closest('[inert],[hidden]')&&(!sheet||sheet.el.contains(e)||k==='sx')&&(!ov||ovl.contains(e)||ov!=='brief'));if(!e)return;e.classList.add('aphi');const w=e.offsetWidth,wd=w>200;e.style.setProperty('--tx',wd?'84%':w>50?'92%':'78%');e.style.setProperty('--ty',wd?'58%':'86%');
  const b=e.closest('.apbd');if(b){const r=e.getBoundingClientRect(),B=b.getBoundingClientRect(),s=B.width/390;if(r.top<B.top||r.bottom>B.bottom-44*s)b.scrollTo({top:b.scrollTop+(r.top-B.top)/s-260,behavior:calm?'auto':'smooth'})}})};
 const start=i=>{const t=TASKS[i];task=i;step=0;hist=[];ovClose();sheetClose(1);
  if(t.pre==='fresh'){busy++;msgs=[]}if(t.id==='trd'||t.id==='risk'){o={side:'buy',type:'Limit',price:null,pct:0,lev:20,tp:null,sl:null};view='book';bookTab='pos'}
