@@ -5,12 +5,11 @@ const seen=(el,f,m='0px')=>new IntersectionObserver(e=>f(e[e.length-1].isInterse
 const press=(list,b)=>list.forEach(x=>x.setAttribute('aria-pressed',x===b));
 /* film */
 {const w=$('.pbv'),v=$('video',w),ch=$$('.pbch button'),T=[0,6,17,26,40];let held=calm;
-const play=()=>{v.preload='auto';v.play().catch(()=>{})},tog=()=>{if(v.paused){held=false;play()}else{held=true;v.pause()}};
-v.onclick=tog;$('button',w).onclick=tog;v.onplay=()=>w.classList.add('on');v.onpause=()=>w.classList.remove('on');
-const tick=()=>{const t=v.currentTime;ch.forEach((b,i)=>{b.style.setProperty('--p',Math.max(0,Math.min(1,(t-T[i])/(T[i+1]-T[i]))));b.setAttribute('aria-current',t>=T[i]&&t<T[i+1])});if(!v.paused)requestAnimationFrame(tick)};
-v.addEventListener('play',tick);v.addEventListener('seeked',tick);
-ch.forEach((b,i)=>b.onclick=()=>{held=false;const go=()=>{v.currentTime=T[i]+.05;play()};v.readyState?go():(v.addEventListener('loadedmetadata',go,{once:true}),v.preload='auto',v.load())});
-new IntersectionObserver(e=>{e[0].isIntersecting?held||play():v.pause()},{threshold:.35}).observe(v)}
+const tog=()=>{held=v.dataset.st==='play'||v.dataset.st==='wait';vplay.want(v,!held)};
+v.onclick=tog;$('button',w).onclick=tog;v.addEventListener('vst',()=>{const k=v.dataset.st;w.classList.toggle('on',k==='play');w.classList.toggle('wait',k==='wait');if(k==='play')requestAnimationFrame(tick)});
+const tick=()=>{const t=v.currentTime;ch.forEach((b,i)=>{b.style.setProperty('--p',Math.max(0,Math.min(1,(t-T[i])/(T[i+1]-T[i]))));b.setAttribute('aria-current',t>=T[i]&&t<T[i+1])});if(v.dataset.st==='play')requestAnimationFrame(tick)};
+v.addEventListener('seeked',tick);ch.forEach((b,i)=>b.onclick=()=>{held=false;vplay.seek(v,T[i]+.05)});
+new IntersectionObserver(e=>{const on=e[e.length-1].isIntersecting;if(on?!held:v.dataset.st)vplay.want(v,on)},{threshold:.35}).observe(v)}
 /* phone */
 {const s=$('.pbs'),f=$('iframe',s),sh=$('.sh',s),bs=$$('.pbt button'),ns=$$('.pbnt [data-n]');let ready=false,q=null,wheel=0;
 const load=u=>{ready=false;f.src=u};
