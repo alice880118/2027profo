@@ -47,7 +47,8 @@
 .gdlf{display:grid;place-items:center;padding:40px!important}.gdlf iframe{display:block;width:min(100%,520px);aspect-ratio:4/5;border:0;background:#e3e3e3}
 @container f (max-width:1000px){.gdlv{grid-template-columns:minmax(0,1fr)}.gdlv>.c+.c{border-left:0;border-top:1px dashed var(--ln)}.gdlf{padding:28px!important}}@container f (max-width:700px){.gdlf{padding:18px!important}}
 @container f (max-width:1000px){.gd{--u:.56px}.gd-line{--u:.5px}.gd-trio{--u:.54px}.gdf{padding:14px 28px}}
-.gdm,.gdthumb,.gdmob{display:none!important}
+.gdm,.gdthumb,.gdmob,.gdv{display:none!important}
+.gdlb [hidden]{display:none!important}.gdlb video{max-width:94vw;max-height:84vh}
 /* phones: every set uses the same layout: chosen image large, the rest as a row of four, then counter, arrows, enlarge */
 @container f (max-width:700px){.gdf{padding:14px 18px;font-size:14px;line-height:21px;gap:14px}.gdf b{margin-right:2px}.gdf .gdd{display:none}.gdf .gdm{display:block!important}.gdf>div{display:flex!important}
 .gd .gds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:auto;height:auto;margin:0;padding:18px;perspective:none}
@@ -55,6 +56,7 @@
 .gd .gds .gp[data-i] img{position:static;transform:none!important;filter:none!important;box-shadow:none!important}
 .gd .iso{display:contents}.gd .face,.gd .lx,.gd .fl,.gd .sl{display:none!important}
 .gdmob{display:grid!important}#graphic-8 .r2{display:none}.gd-com .gp{aspect-ratio:1280/1029}
+.gd .gp[aria-pressed=true] .gdv{display:block!important;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}.gd .gp .gdv.on{opacity:1}
 }
 @keyframes gdin{from{opacity:.25}}
 #dock.cov .toc{opacity:0;pointer-events:none}
