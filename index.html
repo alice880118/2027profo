@@ -766,7 +766,45 @@ html.mopen{overflow:hidden;scrollbar-gutter:stable}html.mopen,html.mopen body{ba
 @container f (max-width:1000px){.dsk{grid-template-columns:repeat(3,minmax(0,1fr))}.dsr ul{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @container f (max-width:700px){.dsk{grid-template-columns:repeat(2,minmax(0,1fr))}.dsk i{height:84px}.dst li{grid-template-columns:58px minmax(0,1fr)}.dst p{overflow-wrap:anywhere}.dsb{padding:18px}.dsr li{padding:10px 8px;min-height:72px}}
 </style><link rel="stylesheet" href="app/app.css"><link rel="stylesheet" href="rwd/rw.css"><link rel="stylesheet" href="gd/gd.css"><link rel="stylesheet" href="pobbi/pobbi.css">
-</head><body>
+<style>
+/* 開站 Loading */
+#ldr{position:fixed;left:0;top:0;width:100%;height:100%;height:100lvh;z-index:99;background:#265bea;touch-action:none}#ldr.out{background:none;pointer-events:none}
+html.ld body{background:#265bea}html.ld.js .h.in i{opacity:0;transform:translateY(.42em)}
+</style></head><body>
+<script>
+// 開站 Loading：像素拼出 LIMINAL 標誌（拼好的比例就是進度），載完後像切頁一樣向外散開。只在開啟或重新整理時播放；減少動態時不播
+(()=>{if(matchMedia('(prefers-reduced-motion:reduce)').matches)return;
+const R=document.documentElement,c=document.createElement('canvas');c.id='ldr';c.setAttribute('aria-hidden','true');document.body.append(c);R.classList.add('ld');
+['wheel','touchmove'].forEach(k=>c.addEventListener(k,e=>{e.preventDefault();e.stopPropagation()},{passive:false}));
+const x=c.getContext('2d'),BL='#265bea',MIN=1200,OUT=820,CAP=8000,ease=t=>1-Math.pow(1-t,3);
+const F={L:'100100100100111',O:'111101101101111',A:'111101111101101',D:'110101101101110',I:'111010010010111',N:'10011101101110011001',G:'111100101101111',0:'111101101101111',1:'110010010010111',2:'111001111100111',3:'111001111001111',4:'101101111001001',5:'111100111001111',6:'111100111101111',7:'111001001001001',8:'111101111101111',9:'111101111001111','%':'101001010100101',' ':'000000000000000'};
+const M=[];for(let j=0;j<22;j++)for(let i=0;i<22;i++)if(i<2||i>19||j<2||(j>4&&(i>4&&i<7||i>14&&i<17||j<7&&i>4&&i<17))||(j>9&&i>8&&i<13))M.push({i,j,o:Math.random()*.35+(21-j)/21*.65,a:Math.random()*6.283,d:14+Math.random()*26,h:Math.random()});
+M.sort((a,b)=>a.o-b.o);
+let w,h,cz,cols,rows,cx,cy,md,u,th,dp;const size=()=>{dp=Math.min(devicePixelRatio||1,2);w=c.clientWidth;h=c.clientHeight;c.width=w*dp;c.height=h*dp;x.setTransform(dp,0,0,dp,0,0);cz=w<700?10:14;cols=Math.ceil(w/cz);rows=Math.ceil(h/cz);cx=w/2;cy=Math.min(h,innerHeight)/2;md=Math.hypot(cx,h/2);u=w<700?5:7;th=Float32Array.from({length:cols*rows},Math.random)};
+size();addEventListener('resize',size);
+const text=(s,y,q)=>{const g=[...s].map(k=>F[k]),W=g.reduce((n,k)=>n+k.length/5+1,-1);let X=Math.round(cx-W*q/2);g.forEach(k=>{const n=k.length/5;for(let i=0;i<k.length;i++)if(k[i]==='1')x.fillRect(X+(i%n)*q,y+((i/n)|0)*q,q,q);X+=(n+1)*q})};
+let ready=false,p=0,all=0,held=0,out=-1,last=performance.now();
+document.addEventListener('DOMContentLoaded',()=>ready=true);
+const ox=()=>Math.round(cx-11*u),oy=()=>Math.round(cy-11*u-3*u);
+const end=()=>{removeEventListener('resize',size);R.classList.remove('ld');c.remove()};
+const draw=now=>{const dt=Math.max(0,Math.min(50,now-last));last=now;all+=dt;x.clearRect(0,0,w,h);
+ if(out<0){const ok=ready||all>CAP;p=ok||p<.8?Math.min(1,p+dt/MIN):p+(.96-p)*dt/2500;
+  // 背景微微閃爍的像素
+  x.fillStyle='#fff';const tk=(all/140)|0;for(let i=0;i<th.length;i+=7){const v=(th[i]*997+tk*.13)%1;if(v<.12){x.globalAlpha=.1*(1-v/.12);x.fillRect((i%cols)*cz,((i/cols)|0)*cz,cz,cz)}}
+  const X=ox(),Y=oy();x.globalAlpha=.16;M.forEach(m=>x.fillRect(X+m.i*u,Y+m.j*u,u-1,u-1));
+  M.forEach((m,k)=>{const t=(p*1.22-k/M.length)/.22;if(t<=0)return;const e=ease(Math.min(1,t)),d=Math.round((1-e)*m.d)*u;x.globalAlpha=Math.min(1,t*2);x.fillStyle=t<1&&m.h<.4?'#a9c0f9':'#fff';x.fillRect(X+m.i*u+Math.round(Math.cos(m.a)*d/u)*u,Y+m.j*u+Math.round(Math.sin(m.a)*d/u)*u,u-1,u-1)});
+  x.globalAlpha=1;x.fillStyle='#fff';text('LOADING '+String(Math.floor(p*100)).padStart(3,'0')+'%',Y+27*u,w<700?2:3);
+  if(p>=1&&(held+=dt)>220){out=0;c.classList.add('out');R.classList.remove('ld')}
+  if(out<0)return requestAnimationFrame(f)}
+ else out+=dt/OUT;
+ const q=Math.min(1,out),X=ox(),Y=oy();x.globalAlpha=1;x.fillStyle=BL;
+ for(let i=0;i<th.length;i++){const A=(i%cols)*cz,B=((i/cols)|0)*cz,dx=(A-cx)/md,dy=(B-cy)/md,e=th[i]*.75+Math.hypot(dx,dy)*.25;
+  if(e>q*1.25)x.fillRect(A,B,cz+.5,cz+.5);else if(e>q*1.25-.08&&i%5===0){const k=(q*1.25-e)/.08,s=cz*(.5-.25*k);x.fillStyle=k<.5?'#fff':'#a9c0f9';x.globalAlpha=1-k;x.fillRect(A+dx*k*160,B+(dy-.35)*k*160,s,s);x.globalAlpha=1;x.fillStyle=BL}}
+ const g=Math.min(1,q*1.7);if(g<1){x.fillStyle='#fff';M.forEach(m=>{const k=Math.max(0,(g-m.h*.35)/.65);x.globalAlpha=1-k;x.fillRect(X+m.i*u+Math.round((m.i-10.5)*k*k*2.6)*u,Y+m.j*u+Math.round((m.j-10.5)*k*k*2.6)*u,u-1,u-1)});x.globalAlpha=1}
+ if(q<1)return requestAnimationFrame(f);end()};
+// 畫圖出錯就直接收掉，不能把網站蓋住
+const f=now=>{try{draw(now)}catch(e){end();throw e}};requestAnimationFrame(f)})();
+</script>
 <div class="bar"><nav class="seg" aria-label="切換頁面"><a href="#home" data-tab="home">首頁</a><a href="#services" data-tab="services">服務頁</a><a href="#contact" data-tab="contact">聯絡頁</a><a href="#dexless" data-tab="dexless">作品頁</a></nav><div class="seg" role="group" aria-label="預覽寬度"><button data-w="1440">1440</button><button data-w="768">768</button><button data-w="390">390</button></div></div>
 <div id="say" role="status" aria-live="polite"></div>
 <div id="dock" hidden><nav class="toc" aria-label="本頁段落 Sections"><button class="toct" type="button" aria-expanded="false"></button><div class="tocl"></div></nav>
