@@ -1,0 +1,23 @@
+(()=>{const calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+/* breakpoint resizer */
+const X=document.getElementById('rwx');if(X){const $=q=>X.querySelector(q),A=q=>[...X.querySelectorAll(q)],st=$('.rws'),f=$('.rwf'),h=$('.rwd'),r=$('.rwr'),n=$('.rwn b'),MN=360,MX=1600;let w=1440,b=-1,raf=0,touched=false;
+const pos=v=>v<=480?(v-MN)/(480-MN)*24:v<1024?24+(v-480)/(1024-480)*34:58+(v-1024)/(MX-1024)*42,inv=p=>p<=24?MN+p/24*(480-MN):p<58?480+(p-24)/34*(1024-480):1024+(p-58)/42*(MX-1024);
+let c='',seed=7,y=120;const rnd=()=>(seed=(seed*16807)%2147483647)/2147483647;for(let i=0;i<46;i++){const o=y,d=(rnd()-.52)*34;y=Math.max(30,Math.min(210,y+d));const u=y<o;c+=`<rect x="${i*10+4.2}" width="1.2" y="${Math.min(o,y)-6-rnd()*10}" height="${Math.abs(o-y)+14+rnd()*12}" fill="${u?'#46ccb9':'#ee4fa3'}"/><rect x="${i*10+1.6}" width="6.4" y="${Math.min(o,y)}" height="${Math.max(3,Math.abs(o-y))}" rx="1" fill="${u?'#46ccb9':'#ee4fa3'}"/>`}const cs=$('.xc svg');cs.innerHTML=c;try{const bb=cs.getBBox();cs.setAttribute('viewBox',`0 ${bb.y-8} 460 ${bb.height+16}`)}catch(_){}
+const draw=()=>{const S=st.clientWidth,H=st.clientHeight,wide=S>=900,k=wide?(S-64)/MX:Math.min(S/w,.94),vh=Math.min(H/k,w>=1024?(wide?940:1220):w>480?1020:800);f.style.width=w+'px';f.style.height=vh+'px';f.style.transform=`translate(${-w*k/2}px,${Math.max(0,(H-vh*k)/2)}px) scale(${k})`;h.style.left=S/2+w*k/2+'px';n.textContent=Math.round(w);r.value=pos(w);r.setAttribute('aria-valuetext',Math.round(w)+' px');
+ const q=w>=1024?2:w>480?1:0;if(q!==b){const first=b<0;b=q;X.dataset.b=q;A('.rwb li button').forEach((e,i)=>e.setAttribute('aria-pressed',i===q));A('.rwb .tr i').forEach((e,i)=>e.classList.toggle('on',i===q));if(!first){f.classList.remove('hit');void f.offsetWidth;f.classList.add('hit');clearTimeout(f.t);f.t=setTimeout(()=>f.classList.remove('hit'),520)}}};
+const set=v=>{w=Math.max(MN,Math.min(MX,v));draw()};
+const go=(v,ms=900,then)=>{cancelAnimationFrame(raf);const a=pos(w),z=pos(v),t0=performance.now();if(calm){set(v);return then&&then()}const s=t=>{const p=Math.min(1,(t-t0)/ms),e=p<.5?4*p*p*p:1-Math.pow(-2*p+2,3)/2;set(p<1?inv(a+(z-a)*e):v);if(p<1)raf=requestAnimationFrame(s);else then&&then()};raf=requestAnimationFrame(s)};
+const own=()=>{touched=true;cancelAnimationFrame(raf)};
+r.addEventListener('input',()=>{own();set(inv(+r.value))});r.addEventListener('pointerdown',own);
+A('.rwb li button').forEach((e,i)=>e.addEventListener('click',()=>{own();go([390,768,1440][i])}));
+let d=null;h.addEventListener('pointerdown',e=>{own();h.setPointerCapture(e.pointerId);d={x:e.clientX,w};h.classList.add('on')});h.addEventListener('pointermove',e=>{if(!d)return;const z=st.getBoundingClientRect().width/st.offsetWidth||1,k=(st.clientWidth-64)/MX;set(d.w+(e.clientX-d.x)*2/z/k)});['pointerup','pointercancel'].forEach(t=>h.addEventListener(t,()=>{d=null;h.classList.remove('on')}));
+new ResizeObserver(draw).observe(st);draw();
+if(!calm){const io=new IntersectionObserver(l=>{if(!l.some(x=>x.isIntersecting))return;io.disconnect();const step=(v,wait,nx)=>setTimeout(()=>{if(!touched)go(v,1500,nx)},wait);step(768,700,()=>step(390,900,()=>step(1440,1100)))},{threshold:.6});io.observe(st)}}
+/* AI workflow */
+const W=document.getElementById('wfx');if(W){const A=q=>[...W.querySelectorAll(q)],L=W.querySelector('.wfl'),P=A('.wfl path'),B=A('.wfl li button'),D=A('.wfd>div');let cur=0,tm=0,len=[];
+const lay=()=>{const R=L.getBoundingClientRect(),z=R.width/L.offsetWidth||1,p=B.map(b=>{const q=b.getBoundingClientRect();return [(q.left-R.left+q.width/2)/z,(q.top-R.top+q.height/2)/z]});if(!R.width)return;const v=innerWidth<760;let s=`M${p[0]}`;len=[0];for(let i=1;i<p.length;i++){const [a,b]=p[i-1],[c,e]=p[i];s+=v?`C${a} ${(b+e)/2} ${c} ${(b+e)/2} ${c} ${e}`:`C${(a+c)/2} ${b} ${(a+c)/2} ${e} ${c} ${e}`;P[0].setAttribute('d',s);len.push(P[0].getTotalLength())}P[1].setAttribute('d',s);P[1].style.strokeDasharray=len.at(-1)+10;off()};
+const off=()=>{P[1].style.strokeDashoffset=len.at(-1)+10-len[cur]};
+const pick=i=>{cur=i;B.forEach((b,n)=>{b.setAttribute('aria-pressed',n===i);b.classList.toggle('dn3',n<i)});D.forEach((e,n)=>e.classList.toggle('on',n===i));off()};
+B.forEach((b,i)=>b.addEventListener('click',()=>{clearTimeout(tm);tm=-1;pick(i)}));
+new ResizeObserver(lay).observe(L);B.forEach(b=>new ResizeObserver(lay).observe(b));lay();pick(0);
+if(!calm){const io=new IntersectionObserver(l=>{if(!l.some(x=>x.isIntersecting))return;io.disconnect();const nx=()=>{if(tm===-1||cur>=4)return;tm=setTimeout(()=>{if(tm===-1)return;pick(cur+1);nx()},2200)};nx()},{threshold:.6});io.observe(L)}}})();
