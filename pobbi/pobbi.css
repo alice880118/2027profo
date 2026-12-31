@@ -24,7 +24,11 @@
 .pbnt{min-height:230px}.pbnt a.btn{margin-top:26px}
 /* wordmark */
 .pbw{padding:0}.pbwb{height:430px;display:grid;place-items:center;transition:background .5s,color .5s}.pbwb svg{width:min(64%,820px);height:auto;overflow:visible}
-.pbwb path{fill:currentColor;transition:transform .8s var(--e),fill .3s;cursor:pointer}.pbw.ap path{transform:translate(var(--x),var(--y))}.pbw[data-h=b] .kb,.pbw[data-h=s] .ks{fill:var(--b1)}
+.pbwb .pbk0{fill:currentColor}.pbwb .pbl0{fill:none;stroke:#fff;stroke-dasharray:1 2;stroke-dashoffset:0}
+/* one stroke first, centered; the rest grows out of it while the word slides into place */
+.pbw.rdy .pbl0{stroke-dashoffset:1}.pbw.rdy .pbg{transform:translateX(85px)}
+.pbw.go .pbl0{animation:pbdr var(--t) cubic-bezier(.5,0,.25,1) var(--d) both}.pbw.go .pbg{animation:pbsl 3.1s cubic-bezier(.45,0,.2,1) .85s both}.pbw.done .pbk0{mask:none}
+@keyframes pbdr{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}@keyframes pbsl{from{transform:translateX(85px)}to{transform:none}}
 .pbf{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:16px 40px;border-top:1px dashed var(--ln)}.pbf p{margin:0;font-size:16px;line-height:26px;max-width:46em}.pbf>button,.pbbt{flex:none}.pbo{border-radius:24px;box-shadow:inset 0 0 0 1px currentColor;padding:8px 16px!important;font-size:15px!important;line-height:20px!important;white-space:nowrap;transition:background .25s,color .25s}.pbo:hover{background:var(--fg);color:var(--bg)}
 .pbpal{display:grid;grid-template-columns:repeat(12,1fr);height:230px}.pbpal button{padding:14px 16px;display:flex;flex-direction:column;justify-content:flex-end;font-size:15px;line-height:22px;transition:flex .3s;min-width:0}.pbpal b{font-weight:500}.pbpal span{opacity:.85;white-space:nowrap}
 .pbtx{padding:28px 40px 36px}.pbty{font-family:Montserrat,sans-serif;font-size:132px;line-height:1;letter-spacing:-.05em;font-weight:500;margin:0 0 26px!important}

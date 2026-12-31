@@ -25,10 +25,9 @@ s.addEventListener('pointerleave',e=>{if(e.pointerType==='mouse')s.classList.rem
 bs.forEach((b,i)=>b.onclick=()=>{const k=b.dataset.k;press(bs,b);s.classList.add('used');ns.forEach((n,j)=>n.hidden=j!==i+1);const st=f.dataset.src;
 if(k==='start'){load(st+'?reset=1&'+Date.now());return}if(!f.src||f.src.includes('reset')){q=k;load(st+'?'+Date.now())}else send(k);
 if(innerWidth<760)s.scrollIntoView({block:'center',behavior:'smooth'})})}
-/* wordmark */
-{const w=$('.pbw'),b=$('.pbf button',w);b.onclick=()=>{const o=w.classList.toggle('ap');b.setAttribute('aria-pressed',o)};
-$$('path',w).forEach(p=>{const k=p.classList.contains('kb')?'b':'s';p.addEventListener('pointerenter',()=>w.dataset.h=k);p.addEventListener('pointerleave',()=>w.dataset.h='');p.addEventListener('click',()=>b.click())});
-let once=calm;new IntersectionObserver((e,o)=>{if(e[0].isIntersecting&&!once){once=true;o.disconnect();setTimeout(()=>{w.classList.add('ap');b.setAttribute('aria-pressed',true)},700)}},{threshold:.6}).observe($('.pbwb',w))}
+/* wordmark: grows from one stroke each time it comes into view, or on replay */
+{const w=$('.pbw'),b=$('.pbwb',w);let t=0,on=false;const run=()=>{clearTimeout(t);w.classList.remove('go','done');w.classList.add('rdy');void w.offsetWidth;w.classList.add('go');t=setTimeout(()=>{w.classList.remove('rdy','go');w.classList.add('done')},4300)};
+$('.pbf button',w).onclick=run;if(!calm){w.classList.add('rdy');new IntersectionObserver(e=>{const r=e[e.length-1].intersectionRatio;if(r>.6&&!on){on=true;run()}else if(r===0&&on){on=false;clearTimeout(t);w.classList.remove('go','done');w.classList.add('rdy')}},{threshold:[0,.61]}).observe(b)}}
 $$('.pbpal button').forEach(b=>b.onclick=()=>{const s=$('span',b),t=s.dataset.t||(s.dataset.t=s.textContent);try{navigator.clipboard.writeText(t).then(()=>{s.textContent='Copied';setTimeout(()=>s.textContent=t,1100)},()=>{})}catch(_){}});
 /* 1 paste */
 {const p=$('.pbp'),run=()=>{p.classList.add('wait');void p.offsetWidth;setTimeout(()=>p.classList.remove('wait'),450)};$('.u button',p).onclick=run;if(!calm)new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){o.disconnect();run()}},{threshold:.6}).observe(p)}
