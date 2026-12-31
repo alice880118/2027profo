@@ -412,6 +412,7 @@ const jump=s=>{const [t,v,y]=s.split(':');task=-1;hist=[];busy++;ovClose();sheet
  else if(t==='ch'){show('chat','none');if(v==='sug')act('sug:0',null);else{const a=ANS[v];msgs=[{u:esc(a[0])},{t:a[1](),b:a[2]}];chatPaint()}}
  say()};
 document.addEventListener('click',e=>{const b=e.target.closest('[data-apjump]');if(!b)return;jump(b.dataset.apjump);const y=stage.getBoundingClientRect();const n=innerWidth<760?74:Math.max(20,(innerHeight-y.height)/2);if(window.__goto)window.__goto(scrollY+y.top-n);else scrollTo({top:scrollY+y.top-n,behavior:calm?'auto':'smooth'})});
+if(!calm){const ax=new IntersectionObserver(l=>l.forEach(x=>{if(x.isIntersecting){ax.unobserve(x.target);x.target.classList.remove('pre')}}),{threshold:.3});document.querySelectorAll('.apax .ax').forEach(e=>{e.classList.add('pre');ax.observe(e)})}
 document.querySelectorAll('[data-apgo]').forEach(b=>b.addEventListener('click',()=>{const n=document.querySelectorAll('.tocl button')[1];n?n.click():document.getElementById('dexless-ios-2').scrollIntoView()}));
 say();
 box.__ap={act,show,start,jump,get s(){return{cur,task,step,done,pos,pend,o,ov,sheet:sheet&&sheet.k,px}}};
