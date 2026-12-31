@@ -55,7 +55,7 @@
 .gd .gds .gp[data-i]{display:block!important;position:relative;inset:auto;width:auto;order:var(--o,0);transform:none;transition:none;box-shadow:none}.gd .gds .gp[data-i][aria-pressed=true]{grid-column:1/-1;order:-1;animation:gdin .45s var(--e)}
 .gd .gds .gp[data-i] img{position:static;transform:none!important;filter:none!important;box-shadow:none!important}
 .gd .iso{display:contents}.gd .face,.gd .lx,.gd .fl,.gd .sl{display:none!important}
-.gdmob{display:grid!important}#graphic-8 .r2{display:none}.gd-com .gp{aspect-ratio:1280/1029}
+.gdmob{display:grid!important}#graphic-8 .r2{display:none}.gdlv{display:none}.gd-com .gp{aspect-ratio:1280/1029}
 .gd .gp[aria-pressed=true] .gdv{display:block!important;position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:0;transition:opacity .4s}.gd .gp .gdv.on{opacity:1}
 }
 @keyframes gdin{from{opacity:.25}}
