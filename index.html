@@ -1111,8 +1111,7 @@ $$('.shot').forEach((e,i)=>{const PY=[.5,.5,0],ims=['img/h-dex.jpg','img/i-hero.
  /* 碰到就一定換完；離開時等作品圖完整出現、停一下，再換回來 */
  e.addEventListener('pointerenter',q=>{if(q.pointerType==='touch')return;inside=true;set(1,q)});e.addEventListener('pointerleave',q=>{if(q.pointerType==='touch')return;inside=false;if(calm)set(0);else if(to)loop()});e.addEventListener('click',q=>{if(!matchMedia('(hover:none)').matches)return;if(to){inside=false;if(calm)set(0);else loop()}else{inside=true;set(1,q)}})});
 // 手機版 Hero 背景：對齊十二欄格線的像素雲，避開文字。底下是一片水面（波動方程式）：手指越快、加速越猛，波越大；放開後帶著慣性滑行，波紋自己擴散、減弱
-let pxHit=null;
-{const H=$('.hero2'),c=document.createElement('canvas');c.id='pxf';c.setAttribute('aria-hidden','true');H.querySelector('.cols12').after(c);const x=c.getContext('2d');let nx=0,ny=0,p=0,ox=0,w=0,h=0,k='',V,M,U,S,G,em=[],last=0,acc=0,en=0,T=rand(3,5)*40,fg='',fc=0,nextIdle=0,ut=-9999,F=null;
+{const H=$('.hero2'),c=document.createElement('canvas');c.id='pxf';c.setAttribute('aria-hidden','true');H.querySelector('.cols12').after(c);const x=c.getContext('2d');let nx=0,ny=0,p=0,ox=0,w=0,h=0,k='',V,M,U,S,G,em=[],last=0,acc=0,en=0,T=rand(3,5)*40,fg='',fc=0,nextIdle=0,ut=-9999,F=null,un=0;
  const prep=()=>{const r=H.getBoundingClientRect();if(!r.width)return false;const w1=r.width/Z,h1=r.height/Z,id=[w1|0,h1|0,root.dataset.lang,Z.toFixed(3),devicePixelRatio,document.fonts?.status].join();if(id===k)return true;k=id;w=w1;h=h1;em=[];const d=Math.min(2,(devicePixelRatio||1)*Z);c.width=Math.round(w*d);c.height=Math.round(h*d);x.setTransform(d,0,0,d,0,0);
   p=(w-32)/36;ox=16-p*2;nx=Math.ceil((w-ox)/p)+1;ny=Math.ceil(h/p)+1;[V,M,U,S,G]=[0,0,0,0,0].map(()=>new Float32Array(nx*ny));
   const rc=[...$$('.hero2 .tx0'),...$$('.hero2 .say'),...$$('.hero2 .pod')].map(e=>{const q=e.getBoundingClientRect();return{l:(q.left-r.left)/Z,t:(q.top-r.top)/Z,r:(q.right-r.left)/Z,b:(q.bottom-r.top)/Z,s:e.classList.contains('say')?26:18}}).filter(q=>q.r>q.l);
@@ -1122,10 +1121,10 @@ let pxHit=null;
  const wave=()=>{for(const q of em){q.x+=q.vx/60;q.y+=q.vy/60;if(q.x<10&&q.vx<0||q.x>w-10&&q.vx>0)q.vx*=-.7;if(q.y<10&&q.vy<0||q.y>h-10&&q.vy>0)q.vy*=-.7;const s=Math.hypot(q.vx,q.vy);push(q.x,q.y,Math.min(.2,s*.00026)*q.g,1.5);q.vx*=.962;q.vy*=.962;q.s=s}em=em.filter(q=>q.s>24);
   for(let j=1;j<ny-1;j++)for(let n=1,i=j*nx+1;n<nx-1;n++,i++)S[i]+=.15*(U[i-1]+U[i+1]+U[i-nx]+U[i+nx]-4*U[i])+.035*(U[i-1-nx]+U[i+1-nx]+U[i-1+nx]+U[i+1+nx]-4*U[i]);
   let e=0;for(let i=0;i<U.length;i++){S[i]*=.974;U[i]=(U[i]+S[i])*.988;e+=Math.abs(U[i])}en=e/U.length};
- const draw=dt=>{if(!prep())return;T+=dt;if(fc--<=0){fg=getComputedStyle(H).color;fc=30}acc=Math.min(acc+dt,.05);while(acc>=1/60){wave();acc-=1/60}
+ const draw=dt=>{if(!prep())return;T+=dt;un+=((performance.now()-ut<1400?.22:0)-un)*(1-Math.exp(-dt/.2));if(fc--<=0){fg=getComputedStyle(H).color;fc=30}acc=Math.min(acc+dt,.05);while(acc>=1/60){wave();acc-=1/60}
   x.clearRect(0,0,c.width,c.height);const e1=1-Math.exp(-dt/.3),ink=new Path2D,mid=new Path2D,blu=new Path2D;
   for(let j=0,i=0;j<ny;j++)for(let n=0;n<nx;n++,i++){const u=n*.153,v=j*.113,f=.5+.27*Math.sin(u+T*.34+1.6*Math.sin(v*.9-T*.2))+.23*Math.sin(v*1.35-T*.27+1.3*Math.sin(u*1.1+T*.18)),g=clamp((f-.46)*1.5)*M[i];V[i]+=((g>B8[(j&7)*8+(n&7)]?1:0)-V[i])*e1;
-   const z=U[i],up=(1-Math.exp(-Math.max(0,z-.02)*3.4))*(.22+.78*M[i]),dn=clamp(-z*1.6);G[i]+=(up-G[i])*(up>G[i]?.75:.2);const a=G[i],b=V[i]*(.52+.1*Math.sin(T*1.7+n*.6+j*.45))*(1-dn*.8);let s=p*(b+(1.02-b)*a*(.6+.4*rand(i,9)));if(s<.7)continue;
+   const z=U[i],up=(1-Math.exp(-Math.max(0,z-.02)*3.4))*(un+(1-un)*M[i]),dn=clamp(-z*1.6);G[i]+=(up-G[i])*(up>G[i]?.75:.2);const a=G[i],b=V[i]*(.52+.1*Math.sin(T*1.7+n*.6+j*.45))*(1-dn*.8);let s=p*(b+(1.02-b)*a*(.6+.4*rand(i,9)));if(s<.7)continue;
    // 沿著波的坡度稍微位移，邊放大邊從方形轉成菱形
    const l=n?U[i-1]:0,q=n<nx-1?U[i+1]:0,o=j?U[i-nx]:0,m=j<ny-1?U[i+nx]:0,X=ox+(n+.5)*p+clamp((l-q)*13,-6,6),Y=(j+.5)*p+clamp((o-m)*13,-6,6),P=a>.53||V[i]>.05&&a<.06&&rand(i,21)<.07?blu:a>.07?mid:ink;
    if(a<.03){P.rect(X-s/2,Y-s/2,s,s);continue}s*=.7071*(1-.16*a);const t=.7854*(1+Math.min(1,a*1.7)),C=Math.cos(t)*s,D=Math.sin(t)*s;P.moveTo(X+C,Y+D);P.lineTo(X-D,Y+C);P.lineTo(X-C,Y-D);P.lineTo(X+D,Y-C);P.closePath()}
@@ -1138,9 +1137,7 @@ let pxHit=null;
   H.addEventListener('pointerdown',e=>{if(W>700||!w)return;const[X,Y]=at(e);ut=performance.now();F={x:X,y:Y,t:ut,vx:0,vy:0,id:e.pointerId};push(X,Y,.75,2)},{passive:true});
   // 手指：路徑補點，力道 = 速度 + 加速度
   H.addEventListener('pointermove',e=>{if(!F||e.pointerId!==F.id)return;const[X,Y]=at(e),n=performance.now(),dt=Math.max(.006,(n-F.t)/1000),vx=(X-F.x)/dt,vy=(Y-F.y)/dt,d=Math.hypot(X-F.x,Y-F.y),sp=Math.hypot(vx,vy),ac=Math.hypot(vx-F.vx,vy-F.vy),f=Math.min(.5,.05+sp*.00024+ac*.00016),q=Math.min(14,Math.max(1,Math.ceil(d/(p*.9))));for(let i=1;i<=q;i++)push(F.x+(X-F.x)*i/q,F.y+(Y-F.y)*i/q,f*Math.min(1,d/p+.15)/Math.sqrt(q),1.5+Math.min(1,sp/1400));F.vx+=(vx-F.vx)*.45;F.vy+=(vy-F.vy)*.45;F.x=X;F.y=Y;F.t=ut=n},{passive:true});
-  const up=e=>{if(!F||e.pointerId!==F.id)return;const s=Math.hypot(F.vx,F.vy);if(s>160&&performance.now()-F.t<90){const m=Math.min(1,1500/s)*(e.type==='pointercancel'?.6:1);em.push({x:F.x,y:F.y,vx:F.vx*m,vy:F.vy*m,g:1,s});if(em.length>4)em.shift()}else if(e.type==='pointerup')push(F.x,F.y,.4,2.2);F=null;ut=performance.now()};addEventListener('pointerup',up);addEventListener('pointercancel',up);
-  // 標題自動掃過時，也輕輕帶動背景
-  pxHit=(cx,cy)=>{if(w&&W<=700){const[X,Y]=at({clientX:cx,clientY:cy});push(X,Y,.07,1.6)}}}}
+  const up=e=>{if(!F||e.pointerId!==F.id)return;const s=Math.hypot(F.vx,F.vy);if(s>160&&performance.now()-F.t<90){const m=Math.min(1,1500/s)*(e.type==='pointercancel'?.6:1);em.push({x:F.x,y:F.y,vx:F.vx*m,vy:F.vy*m,g:1,s});if(em.length>4)em.shift()}else if(e.type==='pointerup')push(F.x,F.y,.4,2.2);F=null;ut=performance.now()};addEventListener('pointerup',up);addEventListener('pointercancel',up);}}
 // Hero 標題：滑鼠碰到的地方碎成像素散開，離開後拼回來。位置連續、不吸附格線；用時間計算，任何更新率速度都一樣
 if(!calm){const H2=$('.hero2'),hm=$('.hero2 .mega'),cv=document.createElement('canvas');cv.id='ash';cv.setAttribute('aria-hidden','true');H2.append(cv);
  const x=cv.getContext('2d'),mkc=()=>document.createElement('canvas'),base=mkc(),blue=mkc(),bx=base.getContext('2d'),ux=blue.getContext('2d');
@@ -1185,12 +1182,8 @@ if(!calm){const H2=$('.hero2'),hm=$('.hero2 .mega'),cv=document.createElement('c
   if(!next.length&&!P.in&&P.g<.05){off1();return}requestAnimationFrame(step)};
  const hit1=e=>{const r=H2.getBoundingClientRect();P.rx=(e.clientX-r.left-ox)*dp;P.ry=(e.clientY-r.top-oy)*dp;if(on1){P.in=true;return}if(!ready||P.rx<0||P.ry<0||P.rx>base.width||P.ry>base.height)return;if(key!==sig()){later(120);return}
   P.x=P.rx;P.y=P.ry;P.vx=P.vy=P.g=0;P.in=true;box=null;tint();on1=true;last=performance.now();x.clearRect(0,0,cv.width,cv.height);x.drawImage(base,0,0);H2.classList.add('ashing');requestAnimationFrame(step)};
- const out1=()=>P.in=false;H2.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')hit1(e)},{passive:true});let ut=-9999;const tch=e=>e.pointerType==='touch'&&!e.target.closest('a,button');H2.addEventListener('pointerdown',e=>{if(tch(e)){ut=performance.now();hit1(e);if(W>700)setTimeout(out1,320)}});H2.addEventListener('pointermove',e=>{if(W<=700&&tch(e)){ut=performance.now();hit1(e)}},{passive:true});for(const k of['pointerup','pointercancel'])H2.addEventListener(k,e=>{if(W<=700&&e.pointerType==='touch')setTimeout(out1,k==='pointerup'?260:0)});
- // 手機沒有游標：自動輪流把「模糊」「說不清楚」兩行掃散再拼回，最後一行保持清楚；手指碰到就讓給手指
- {let ln=0,t0=0,nx=performance.now()+2600,lr=null;const auto=n=>{requestAnimationFrame(auto);if(W>700||cur!=='home'||document.hidden)return;if(n-ut<2600||scrollY>H2.offsetHeight*Z*.5){if(t0){t0=0;if(n-ut>=2600)out1()}nx=n+900;return}
-  if(!t0){if(n<nx||!ready)return;const q=$$('.hero2 .mega .l'+(ln+1)+' .tx0 i').filter(i=>i.getBoundingClientRect().width);if(!q.length)return;const a=q[0].getBoundingClientRect(),b=q[q.length-1].getBoundingClientRect();lr=[a.left,b.right,a.top+scrollY,a.height];t0=n}
-  const u=(n-t0)/1900;if(u>=1){t0=0;ln=(ln+1)%2;nx=n+(ln?500:1700);out1();return}const q={clientX:lr[0]-20*Z+(lr[1]-lr[0]+40*Z)*ss(u),clientY:lr[2]-scrollY+lr[3]*(.5+.24*Math.sin(u*7+ln*2))};hit1(q);pxHit?.(q.clientX,q.clientY)};requestAnimationFrame(auto)}
- H2.addEventListener('pointerleave',out1);addEventListener('scroll',out1,{passive:true});
+ const out1=()=>P.in=false;H2.addEventListener('pointermove',e=>{if(e.pointerType!=='touch')hit1(e)},{passive:true});const tch=e=>e.pointerType==='touch'&&!e.target.closest('a,button');H2.addEventListener('pointerdown',e=>{if(tch(e)){hit1(e);if(W>700)setTimeout(out1,320)}});H2.addEventListener('pointermove',e=>{if(W<=700&&tch(e))hit1(e)},{passive:true});for(const k of['pointerup','pointercancel'])H2.addEventListener(k,e=>{if(W<=700&&e.pointerType==='touch')setTimeout(out1,k==='pointerup'?260:0)});
+H2.addEventListener('pointerleave',out1);addEventListener('scroll',out1,{passive:true});
  const redo=()=>{if(on1)off1();later(350)};addEventListener('resize',redo);$('#lang').addEventListener('click',redo);$$('[data-w]').forEach(b=>b.addEventListener('click',redo));addEventListener('hashchange',redo);document.addEventListener('click',e=>{if(e.target.closest('a[href^="#"]'))later(400)});document.fonts?.addEventListener?.('loadingdone',redo)}
 // 三個作品：預設是像素，往下捲一點（捲越快變得越快）或滑過，就拼成作品圖；整個 section 離開畫面才重來
 if(!calm){const sm=(a,b,v)=>ss(clamp((v-a)/(b-a))),mk=(w,h)=>{const c=document.createElement('canvas');c.width=w;c.height=h;return c};
