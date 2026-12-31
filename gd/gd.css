@@ -47,10 +47,14 @@
 .gdlf{display:grid;place-items:center;padding:40px!important}.gdlf iframe{display:block;width:min(100%,520px);aspect-ratio:4/5;border:0;background:#e3e3e3}
 @container f (max-width:1000px){.gdlv{grid-template-columns:minmax(0,1fr)}.gdlv>.c+.c{border-left:0;border-top:1px dashed var(--ln)}.gdlf{padding:28px!important}}@container f (max-width:700px){.gdlf{padding:18px!important}}
 @container f (max-width:1000px){.gd{--u:.56px}.gd-line{--u:.5px}.gd-trio{--u:.54px}.gdf{padding:14px 28px}}
-@container f (max-width:700px){.gd{--u:1px}.gdf{padding:14px 18px;font-size:14px;line-height:21px;gap:14px}.gdf b{margin-right:2px}
-.gd-wall{--gh:539}.gd-wall [data-s="0"]{--x:-161;--y:18;--w:322}.gd-wall [data-s="1"]{--x:-161;--y:428.5;--w:74.5}.gd-wall [data-s="2"]{--x:-78.5;--y:428.5;--w:74.5}.gd-wall [data-s="3"]{--x:4;--y:428.5;--w:74.5}.gd-wall [data-s="4"]{--x:86.5;--y:428.5;--w:74.5}
-.gd-line .gds,.gd-trio .gds{height:auto;width:322px;margin:0 auto;padding:18px 0;flex-wrap:wrap;gap:8px}.gd-line .gp{width:74.5px}.gd-line .gp[aria-pressed=true]{width:322px;order:-1}.gd-trio .gp{width:157px}.gd-trio .gp:first-child{width:322px}
-.gd-stack{--gh:676}.gd-stack .iso{--u:.62px;left:calc(50% - 72px);top:80px}.gd-stack .face{left:calc(50% - 120px);top:346px;width:240px}
-.gd-light{--u:.68px;--gh:640}.gd-light .l1,.gd-light .l2{display:none}.gd-light .lx{top:calc(28*var(--u))}
-.gd-rec{--gh:520}.gd-rec .sl{left:calc(50% - 145px);top:26px;width:188px}.gd-rec [data-s="0"]{--x:-130;--y:244;--w:196}.gd-rec [data-s="1"]{--x:82;--y:244;--w:60}.gd-rec [data-s="2"]{--x:82;--y:329;--w:60}.gd-rec [data-s="3"]{--x:82;--y:414;--w:60}
+.gdm,.gdthumb,.gdmob{display:none!important}
+/* phones: every set uses the same layout: chosen image large, the rest as a row of four, then counter, arrows, enlarge */
+@container f (max-width:700px){.gdf{padding:14px 18px;font-size:14px;line-height:21px;gap:14px}.gdf b{margin-right:2px}.gdf .gdd{display:none}.gdf .gdm{display:block!important}.gdf>div{display:flex!important}
+.gd .gds{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;width:auto;height:auto;margin:0;padding:18px;perspective:none}
+.gd .gds .gp[data-i]{display:block!important;position:relative;inset:auto;width:auto;order:var(--o,0);transform:none;transition:none;box-shadow:none}.gd .gds .gp[data-i][aria-pressed=true]{grid-column:1/-1;order:-1;animation:gdin .45s var(--e)}
+.gd .gds .gp[data-i] img{position:static;transform:none!important;filter:none!important;box-shadow:none!important}
+.gd .iso{display:contents}.gd .face,.gd .lx,.gd .fl,.gd .sl{display:none!important}
+.gdmob{display:grid!important}#graphic-8 .r2{display:none}.gd-com .gp{aspect-ratio:1280/1029}
 }
+@keyframes gdin{from{opacity:.25}}
+#dock.cov .toc{opacity:0;pointer-events:none}
