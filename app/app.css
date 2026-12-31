@@ -63,7 +63,7 @@
 @keyframes apfd{from{opacity:0}}
 .aptoast{position:absolute;z-index:30;left:50%;top:58px;transform:translate(-50%,-16px);opacity:0;pointer-events:none;max-width:340px;padding:9px 16px;border-radius:20px;background:#26272c;border:1px solid rgba(255,255,255,.14);font-size:13px;white-space:nowrap;transition:.28s}
 .aptoast.on{opacity:1;transform:translate(-50%,0)}
-.up{color:#46ccb9}.dn{color:#ff41a3}
+:where(#v-dexless-ios) .up{color:#46ccb9}:where(#v-dexless-ios) .dn{color:#ff41a3}
 /* trade */
 .apvs{position:absolute;left:303px;top:118px;width:70px;height:28px;display:flex}
 .apvs button{flex:1;border-radius:6px;position:relative}
