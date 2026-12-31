@@ -310,7 +310,7 @@ box.addEventListener('keydown',e=>{if(e.key!=='Escape')return;if(sheet){sheetClo
 let tm=0;new IntersectionObserver(a=>{const on=a[a.length-1].isIntersecting;clearInterval(tm);if(on)tm=setInterval(tickP,1000)},{threshold:0}).observe(stage);
 // load the first screen only when the demo is close
 const io=new IntersectionObserver(a=>{if(!a.some(x=>x.isIntersecting))return;io.disconnect();start(0);setTimeout(()=>['on2','on3','home','bars','ticker','chathead','brief','trade','signal'].forEach(n=>{new Image().src=U(n)}),900)},{rootMargin:'900px 0px'});io.observe(box);
-document.querySelectorAll('[data-apgo]').forEach(b=>b.addEventListener('click',()=>{const t=document.getElementById('dexless-try');t.scrollIntoView({behavior:calm?'auto':'smooth'})}));
+document.querySelectorAll('[data-apgo]').forEach(b=>b.addEventListener('click',()=>{const n=document.querySelectorAll('.tocl button')[1];n?n.click():document.getElementById('dexless-ios-2').scrollIntoView()}));
 say();
 box.__ap={act,show,start,get s(){return{cur,task,step,done,pos,pend,o,ov,sheet:sheet&&sheet.k,px}}};
 })();
