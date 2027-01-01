@@ -60,3 +60,5 @@
 }
 @keyframes gdin{from{opacity:.25}}
 #dock.cov .toc{opacity:0;pointer-events:none}
+/* 放大視窗關著時，左右按鈕不能攔截點擊（會蓋住左下角段落標籤） */
+.gdlb:not(.on) button{pointer-events:none}

@@ -525,6 +525,10 @@ a.mo-row:hover .mo-ar,a.mo-row:focus-visible .mo-ar{opacity:1;transform:none}
 #dock:not([data-w="390"]) .toc:not(.shut):hover .tocl button,#dock:not([data-w="390"]) .toc:not(.shut):focus-within .tocl button{max-width:220px;padding-right:12px;color:#cdd4da}
 #dock:not([data-w="390"]) .toc .tocl button:hover,#dock:not([data-w="390"]) .toc .tocl button[aria-current]{color:#fff}
 #dock:not([data-w="390"]) .toc .tocl button:hover::before{width:20px;background:#fff}
+/* 手機段落標籤：只寫段落名，外觀 34px，點擊範圍補到 44px */
+#dock[data-w="390"] .toct{position:relative;height:34px;padding:0 12px;font-size:13px}
+#dock[data-w="390"] .toct::after{content:"";position:absolute;inset:-5px 0}
+#dock[data-w="390"] .tocl{bottom:42px}
 /* 手機段落清單：從標籤往上長出來，捲動就收回標籤 */
 #dock[data-w="390"] .toc{transition:opacity .35s,transform .35s cubic-bezier(.4,0,.2,1),visibility .35s}
 #dock[data-w="390"] .tocl{display:flex;visibility:hidden;opacity:0;pointer-events:none;clip-path:inset(100% -4px -4px);transform:translateY(8px);transition:clip-path .28s cubic-bezier(.4,0,.2,1),transform .28s cubic-bezier(.4,0,.2,1),opacity .16s .12s,visibility 0s .28s}
@@ -1389,7 +1393,7 @@ const HELP=false;
  const el=(t,c,x)=>{const e=document.createElement(t);if(c)e.className=c;if(x!=null)e.textContent=x;if(t==='button')e.type='button';return e};
  let cs='',act=-1,mute=false,seenS={},asked=new Set(),ht=0,hd2=0,nt=0,opened=false,btns=[],tab='c',nx=null,busy=0,nudged={},nN=0;
  const place=()=>{const r=$('#stage').getBoundingClientRect();dock.style.setProperty('--dl',Math.max(0,r.left)+'px');dock.style.setProperty('--dw',Math.min(innerWidth,r.width)+'px');dock.dataset.w=W};
- const label=()=>{const C=CASES[cs];if(!C)return;btns.forEach((b,k)=>{b.firstChild.textContent=C.toc[k][i8()]});tt.textContent=act>=0?`${act+1}/${C.toc.length}  ${C.toc[act][i8()]}`:'';inp.placeholder=tr('輸入問題，例如：要做多久？','Type a question, e.g. how long?');inp.setAttribute('aria-label',tr('輸入你的問題','Your question'))};
+ const label=()=>{const C=CASES[cs];if(!C)return;btns.forEach((b,k)=>{b.firstChild.textContent=C.toc[k][i8()]});tt.textContent=act>=0?C.toc[act][i8()]:'';inp.placeholder=tr('輸入問題，例如：要做多久？','Type a question, e.g. how long?');inp.setAttribute('aria-label',tr('輸入你的問題','Your question'))};
  // 段落清單：只有點標籤才展開，一捲動就收合；桌機滑過展開的文字同樣收回刻度，滑鼠再移動才展開
  let oy=0;const fold=()=>{if(!toc.classList.contains('open'))return;if(tl.contains(document.activeElement))tt.focus({preventScroll:true});toc.classList.remove('open');tt.setAttribute('aria-expanded','false')};
  addEventListener('scroll',()=>{if(Math.abs(scrollY-oy)<10)return;fold();if(!toc.querySelector(':focus-visible'))toc.classList.add('shut')},{passive:true});
